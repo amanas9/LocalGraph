@@ -1,0 +1,24 @@
+{
+  "usage" : {
+    "input_tokens" : 11167,
+    "cached_input_tokens" : 8704,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 73,
+    "reasoning_output_tokens" : 0
+  },
+  "graphMs" : 0,
+  "repo" : "spring",
+  "arm" : "prefetchFollow",
+  "round" : 2,
+  "elapsedMs" : 6156,
+  "resumed" : false,
+  "sameThreadVerified" : false,
+  "events" : {
+    "agent_message" : 1
+  },
+  "answer" : {
+    "A" : [ 562, 1522, 1537, 1633, 2020 ],
+    "B" : [ 1607, 1633, 1771, 1828, 1843, 1870, 2320, 2478, 2492, 2513, 2553, 2597, 2617 ],
+    "C" : [ 1574, 2051, 2225 ]
+  }
+}

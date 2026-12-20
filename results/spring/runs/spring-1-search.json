@@ -1,0 +1,24 @@
+{
+  "usage" : {
+    "input_tokens" : 37653,
+    "cached_input_tokens" : 32652,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 247,
+    "reasoning_output_tokens" : 0
+  },
+  "repo" : "spring",
+  "arm" : "search",
+  "round" : 1,
+  "elapsedMs" : 13372,
+  "resumed" : false,
+  "sameThreadVerified" : false,
+  "events" : {
+    "agent_message" : 2,
+    "command_execution" : 2,
+    "tool_call" : 2
+  },
+  "answer" : {
+    "A" : [ 562, 1522, 1537, 1633, 2020 ],
+    "B" : [ 1607, 1633, 1771, 1828, 1843, 1870, 2320, 2478, 2492, 2513, 2553, 2597, 2617 ]
+  }
+}

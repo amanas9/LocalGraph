@@ -1,0 +1,7 @@
+Read-only public Java benchmark. Use localgraph_bench when available or targeted source searches.
+Use saved context if supplied. Batch independent lookups. No network, changes, installs, scripts or other agents.
+Analyze PetClinic owner details across services. Follow explicit Java calls including lambdas and infer GET links
+from client URLs to matching controller routes, counting each HTTP link as one hop.
+A: all upstream caller declaration lines of VisitRepository.findByPetIdIn through three hops.
+B: all upstream caller declaration lines of OwnerResource.findOwner through two hops. Include every intermediate caller.
+Return ONLY a JSON object keyed A,B with sorted arrays of distinct 1-based integers. Declaration line means the method name line.

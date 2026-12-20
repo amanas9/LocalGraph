@@ -1,0 +1,4 @@
+PASS Spring candidate selection, injection, ambiguity and primary override
+PASS WebClient GET, query string, controller mapping and repository arguments
+PASS spring snapshot, live graph, validation and MCP
+PASS clinic snapshot, live graph, validation and MCP

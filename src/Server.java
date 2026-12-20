@@ -28,6 +28,11 @@ class Server {
             case "ping" -> Map.of();
             case "tools/list" -> {
                 var tools=new ArrayList<Object>();
+                if(SpringTools.enabled()){
+                    if(mode.equals("classic"))SpringTools.ops.stream().sorted().map(SpringTools::schema).forEach(tools::add);
+                    else tools.add(SpringTools.schema("lookup"));
+                    yield Map.of("tools",tools);
+                }
                 if(Graph.SCOPE.equals(Lucene.scope)){
                     if(!mode.equals("classic"))tools.add(ModuleQueries.schema(ModuleQueries.batch));
                     if(!mode.equals("batch"))tools.addAll(ModuleQueries.classic.stream().map(ModuleQueries::schema).toList());
@@ -39,6 +44,8 @@ class Server {
             }
             case "tools/call" -> {
                 var a=p.path("arguments");
+                if(SpringTools.enabled())yield Map.of("content",List.of(Map.of("type","text","text",
+                    SpringTools.call(mode,p.path("name").asText(),a))));
                 if(Graph.SCOPE.equals(Lucene.scope)){
                     String op=p.path("name").asText();
                     boolean compact=op.equals(ModuleQueries.batch);

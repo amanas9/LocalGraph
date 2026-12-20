@@ -1,0 +1,10 @@
+{
+  "calls" : 44144,
+  "files" : 2934,
+  "joinMs" : 4204,
+  "loadMs" : 2368,
+  "methods" : 25371,
+  "refs" : 71175,
+  "scipMs" : 8240,
+  "scope" : "bench-spring@502b31a7f2b9710571bf973249ccb90c413982d0"
+}

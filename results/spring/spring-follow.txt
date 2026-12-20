@@ -1,0 +1,8 @@
+Read-only public Java benchmark. Use localgraph_bench when available or targeted source searches.
+Use saved context if supplied. Batch independent lookups. No network, changes, installs, scripts or other agents.
+In DefaultListableBeanFactory.java, analyze dependency resolution. A: give all caller declaration lines upstream of
+DefaultListableBeanFactory.determineDefaultCandidate within two calls. Include direct and indirect callers.
+B: give all caller declaration lines upstream of DefaultListableBeanFactory.findAutowireCandidates within two calls.
+Only include declarations in that file. Resolve overloads. Use explicit compile-time calls.
+C: for renaming determineDefaultCandidate in the same file, give every affected source line, including its definition and calls.
+Return ONLY a JSON object keyed A,B,C with sorted arrays of distinct 1-based integers. Declaration line means the method name line.

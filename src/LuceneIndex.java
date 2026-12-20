@@ -4,14 +4,15 @@ import static java.nio.file.Files.*;
 import static java.util.Map.of;
 
 class LuceneIndex {
-    static final String scope=Lucene.scope;
-    static void execute(String q,List<?> rows)throws Exception{
+    final String scope;
+    LuceneIndex(String scope){this.scope=scope;}
+    void execute(String q,List<?> rows)throws Exception{
         Graph.tx(List.of(Graph.stmt(q,of("s",scope,"rows",rows))));
     }
-    static void chunks(String q,List<?> rows)throws Exception{
+    void chunks(String q,List<?> rows)throws Exception{
         for(int i=0;i<rows.size();i+=4000)execute(q,rows.subList(i,Math.min(rows.size(),i+4000)));
     }
-    static void load(List<Graph.Method> methods,List<Graph.Call> calls)throws Exception{
+    void load(List<Graph.Method> methods,List<Graph.Call> calls)throws Exception{
         for(var ix:List.of("id","name")){
             execute("CREATE INDEX lg21_JavaMethod_"+ix+"_lookup IF NOT EXISTS FOR (n:JavaMethod) ON (n.scope,n."+ix+")",List.of());
         }
@@ -39,7 +40,7 @@ class LuceneIndex {
         System.out.println(methods.size()+" methods "+calls.size()+" calls");
         Verify.check(methods.stream().map(Graph.Method::id).distinct().count()==methods.size(),"duplicate symbol");
         var stats=new TreeMap<String,Object>();
-        stats.put("scope",scope);
+        stats.put("scope",Lucene.scope);
         stats.put("scipMs",Long.parseLong(readString(work.resolve("build.ms"))));
         stats.put("joinMs",(System.nanoTime()-start)/1000000);
         stats.put("occurrences",graph.occurrences.size());
@@ -54,7 +55,7 @@ class LuceneIndex {
         System.out.println(stats);
         if(args.length>1)return;
         start=System.nanoTime();
-        load(methods,calls);
+        new LuceneIndex(Lucene.scope).load(methods,calls);
         stats.put("importMs",(System.nanoTime()-start)/1000000);
         createDirectories(Lucene.out);
         Graph.JSON.writerWithDefaultPrettyPrinter().writeValue(Lucene.out.resolve("index.json").toFile(),stats);

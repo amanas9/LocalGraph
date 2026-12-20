@@ -1,0 +1,25 @@
+{
+  "usage" : {
+    "input_tokens" : 49557,
+    "cached_input_tokens" : 44556,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 296,
+    "reasoning_output_tokens" : 0
+  },
+  "repo" : "clinic",
+  "arm" : "fresh",
+  "round" : 2,
+  "elapsedMs" : 17597,
+  "resumed" : false,
+  "sameThreadVerified" : false,
+  "events" : {
+    "agent_message" : 2,
+    "command_execution" : 3,
+    "tool_call" : 3
+  },
+  "answer" : {
+    "A" : [ 42, 55, 73 ],
+    "B" : [ 35, 55 ],
+    "C" : [ 45, 50 ]
+  }
+}

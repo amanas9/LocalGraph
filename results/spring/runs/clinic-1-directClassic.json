@@ -1,0 +1,25 @@
+{
+  "usage" : {
+    "input_tokens" : 45536,
+    "cached_input_tokens" : 42405,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 152,
+    "reasoning_output_tokens" : 0
+  },
+  "graphMs" : 0,
+  "repo" : "clinic",
+  "arm" : "directClassic",
+  "round" : 1,
+  "elapsedMs" : 13434,
+  "resumed" : false,
+  "sameThreadVerified" : false,
+  "events" : {
+    "agent_message" : 2,
+    "mcp_tool_call" : 2,
+    "tool_call" : 3
+  },
+  "answer" : {
+    "A" : [ 42, 55, 73 ],
+    "B" : [ 35, 55 ]
+  }
+}

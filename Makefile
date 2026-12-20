@@ -64,3 +64,34 @@ lucene-report: build
 	java -cp '$(CP)' LuceneReport
 lucene-codex: build
 	java -cp '$(CP)' Client lucene
+
+.PHONY: spring-index spring-check spring-timing spring-trials spring-report ask resume
+spring-index: build
+	shasum -a 256 -c results/spring/deps.sha256
+	java -cp '$(CP)' SpringSources build
+	java -Xmx3g -cp 'target/classes:target/spring-deps/*:lib/*' SpringIndex spring
+	java -Xmx3g -cp 'target/classes:target/spring-deps/*:lib/*' SpringIndex clinic
+	java -Xmx2g -cp '$(CP)' SnapshotExport
+spring-check: build
+	java -cp '$(CP)' SpringEdit
+	java -cp '$(CP)' SpringCheck
+	java -cp '$(CP)' SpringParity
+spring-timing: build
+	java -cp '$(CP)' SpringTiming
+	java -cp '$(CP)' SpringTiming offline
+spring-trials: spring-check
+	java -cp '$(CP)' ResumeSuite
+	java -cp '$(CP)' ResumeReport
+spring-report: build
+	java -cp '$(CP)' ResumeReport
+SITE ?= spring
+export SITE Q
+ask:
+	@java -Dgraph.details=true -cp '$(CP)' SpringLocal "$$SITE" "$$Q"
+resume:
+	@java -Dgraph.details=true -cp '$(CP)' SpringLocal "$$SITE" resume
+.PHONY: context spring-audit
+context:
+	@java -cp '$(CP)' SpringContext "$$SITE" "$$Q"
+spring-audit: build
+	java -cp '$(CP)' SpringAudit

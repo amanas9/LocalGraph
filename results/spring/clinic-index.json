@@ -1,0 +1,10 @@
+{
+  "calls" : 60,
+  "files" : 24,
+  "joinMs" : 606,
+  "loadMs" : 454,
+  "methods" : 102,
+  "refs" : 163,
+  "scipMs" : 777,
+  "scope" : "bench-clinic@68549f192d730d9967c6fcde58cdcbb1ffb07e8c"
+}

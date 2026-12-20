@@ -1,0 +1,9 @@
+[ {
+  "dst" : "scip-java maven . . org/springframework/samples/petclinic/customers/web/OwnerResource#findOwner().",
+  "route" : "GET customers-service/owners/{}",
+  "src" : "scip-java maven . . org/springframework/samples/petclinic/api/application/CustomersServiceClient#getOwner()."
+}, {
+  "dst" : "scip-java maven . . org/springframework/samples/petclinic/visits/web/VisitResource#read(+1).",
+  "route" : "GET visits-service/pets/visits",
+  "src" : "scip-java maven . . org/springframework/samples/petclinic/api/application/VisitsServiceClient#getVisitsForPets()."
+} ]

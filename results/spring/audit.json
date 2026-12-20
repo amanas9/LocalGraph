@@ -1,0 +1,202 @@
+{
+  "clinic-1-directBatch" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact VisitRepository.findByPetIdIn depth 3", "impact OwnerResource.findOwner depth 2" ]
+      },
+      "ok" : false,
+      "tool" : "lookup"
+    }, {
+      "args" : {
+        "queries" : [ "impact VisitRepository.findByPetIdIn 3", "impact OwnerResource.findOwner 2" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "clinic-1-directClassic" : {
+    "calls" : [ {
+      "args" : {
+        "name" : "VisitRepository.findByPetIdIn",
+        "depth" : 3
+      },
+      "ok" : true,
+      "tool" : "impact"
+    }, {
+      "args" : {
+        "name" : "OwnerResource.findOwner",
+        "depth" : 2
+      },
+      "ok" : true,
+      "tool" : "impact"
+    } ],
+    "readNote" : false
+  },
+  "clinic-1-directSnapshot" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact VisitRepository.findByPetIdIn 3", "impact OwnerResource.findOwner 2" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "clinic-1-freshBatch" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact VisitRepository.findByPetIdIn 3", "impact OwnerResource.findOwner 2", "references VisitsServiceClient.joinIds" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "clinic-1-markdown" : {
+    "calls" : [ ],
+    "readNote" : true
+  },
+  "clinic-2-directBatch" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact VisitRepository.findByPetIdIn 3", "impact OwnerResource.findOwner 2" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "clinic-2-directClassic" : {
+    "calls" : [ {
+      "args" : {
+        "name" : "VisitRepository.findByPetIdIn",
+        "depth" : 3
+      },
+      "ok" : true,
+      "tool" : "impact"
+    }, {
+      "args" : {
+        "name" : "OwnerResource.findOwner",
+        "depth" : 2
+      },
+      "ok" : true,
+      "tool" : "impact"
+    } ],
+    "readNote" : false
+  },
+  "clinic-2-directSnapshot" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact VisitRepository.findByPetIdIn 3", "impact OwnerResource.findOwner 2" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "clinic-2-markdown" : {
+    "calls" : [ ],
+    "readNote" : true
+  },
+  "spring-1-directBatch" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact DefaultListableBeanFactory.determineDefaultCandidate depth=2 sameFile", "impact DefaultListableBeanFactory.findAutowireCandidates depth=2 sameFile" ]
+      },
+      "ok" : false,
+      "tool" : "lookup"
+    }, {
+      "args" : {
+        "queries" : [ "impact DefaultListableBeanFactory.determineDefaultCandidate 2 sameFile", "impact DefaultListableBeanFactory.findAutowireCandidates 2 sameFile" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "spring-1-directClassic" : {
+    "calls" : [ {
+      "args" : {
+        "name" : "DefaultListableBeanFactory.findAutowireCandidates",
+        "depth" : 2,
+        "sameFile" : true
+      },
+      "ok" : true,
+      "tool" : "impact"
+    }, {
+      "args" : {
+        "name" : "DefaultListableBeanFactory.determineDefaultCandidate",
+        "depth" : 2,
+        "sameFile" : true
+      },
+      "ok" : true,
+      "tool" : "impact"
+    } ],
+    "readNote" : false
+  },
+  "spring-1-directSnapshot" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact DefaultListableBeanFactory.determineDefaultCandidate depth=2 sameFile", "impact DefaultListableBeanFactory.findAutowireCandidates depth=2 sameFile" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "spring-1-markdown" : {
+    "calls" : [ ],
+    "readNote" : true
+  },
+  "spring-2-directBatch" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact DefaultListableBeanFactory.determineDefaultCandidate depth 2 sameFile", "impact DefaultListableBeanFactory.findAutowireCandidates depth 2 sameFile" ]
+      },
+      "ok" : false,
+      "tool" : "lookup"
+    }, {
+      "args" : {
+        "queries" : [ "impact DefaultListableBeanFactory.determineDefaultCandidate 2 sameFile", "impact DefaultListableBeanFactory.findAutowireCandidates 2 sameFile" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "spring-2-directClassic" : {
+    "calls" : [ {
+      "args" : {
+        "name" : "DefaultListableBeanFactory.findAutowireCandidates",
+        "depth" : 2,
+        "sameFile" : true
+      },
+      "ok" : true,
+      "tool" : "impact"
+    }, {
+      "args" : {
+        "name" : "DefaultListableBeanFactory.determineDefaultCandidate",
+        "depth" : 2,
+        "sameFile" : true
+      },
+      "ok" : true,
+      "tool" : "impact"
+    } ],
+    "readNote" : false
+  },
+  "spring-2-directSnapshot" : {
+    "calls" : [ {
+      "args" : {
+        "queries" : [ "impact DefaultListableBeanFactory.determineDefaultCandidate depth 2 sameFile", "impact DefaultListableBeanFactory.findAutowireCandidates depth 2 sameFile" ]
+      },
+      "ok" : true,
+      "tool" : "lookup"
+    } ],
+    "readNote" : false
+  },
+  "spring-2-markdown" : {
+    "calls" : [ ],
+    "readNote" : true
+  }
+}

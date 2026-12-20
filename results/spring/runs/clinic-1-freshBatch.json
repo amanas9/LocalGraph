@@ -1,0 +1,25 @@
+{
+  "usage" : {
+    "input_tokens" : 44797,
+    "cached_input_tokens" : 42110,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 163,
+    "reasoning_output_tokens" : 0
+  },
+  "repo" : "clinic",
+  "arm" : "freshBatch",
+  "round" : 1,
+  "elapsedMs" : 13806,
+  "resumed" : false,
+  "sameThreadVerified" : false,
+  "events" : {
+    "agent_message" : 2,
+    "mcp_tool_call" : 1,
+    "tool_call" : 3
+  },
+  "answer" : {
+    "A" : [ 42, 55, 73 ],
+    "B" : [ 35, 55 ],
+    "C" : [ 45, 50 ]
+  }
+}

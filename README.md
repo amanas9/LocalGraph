@@ -1,5 +1,7 @@
 # LocalGraph for Java 21
 
+[Spring startup, memory and handoff tests](SPRING.md) · [Measured Codex results](results/spring/REPORT.md)
+
 [Apache Lucene cross-module results and replay guide](LUCENE.md)
 
 [Google Gson benchmark and Neo4j Browser guide](GSON.md)
