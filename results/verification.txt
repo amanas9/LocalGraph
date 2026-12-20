@@ -1,0 +1,9 @@
+SCIP ms 475 javac join ms 315
+10 methods 104 occurrences 7 calls
+Neo4j import ms 98
+SCIP ms 559 javac join ms 132
+38 methods 338 occurrences 38 calls
+SCIP ms 438 javac join ms 49
+1 methods 7 occurrences 0 calls
+PASS graph checks
+{"content":[{"type":"text","text":"Api.submit Api.java:3\nWorker.retry Worker.java:3"}]}

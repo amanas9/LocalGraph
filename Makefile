@@ -1,0 +1,27 @@
+JAVA_HOME := $(shell /usr/libexec/java_home -v 21)
+export JAVA_HOME
+export PATH := $(JAVA_HOME)/bin:$(PATH)
+CP := target/classes:lib/*
+build:
+	@mkdir -p target/classes
+	javac --release 21 -cp 'lib/*' -d target/classes src/*.java
+baseline: build
+	java -cp '$(CP)' Bench baseline
+verify: build
+	javac --release 21 -d target/classes tests/Branch.java
+	java -ea -cp target/classes branch.Branch
+	java -cp '$(CP)' Verify
+graph: build
+	java -cp '$(CP)' Bench graph
+codex-check: build
+	java -cp '$(CP)' Client
+report: build
+	java -cp '$(CP)' Report
+benchmark: build
+	javac --release 21 -d target/classes tests/Branch.java
+	java -ea -cp target/classes branch.Branch
+	java -cp '$(CP)' Bench baseline
+	java -cp '$(CP)' Verify
+	java -cp '$(CP)' Bench graph
+	java -cp '$(CP)' Report
+.PHONY: build baseline verify graph codex-check report benchmark

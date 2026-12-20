@@ -1,0 +1,118 @@
+[ {
+  "answer" : [ "Api.submit", "Worker.retry" ],
+  "calls" : [ {
+    "request" : {
+      "arguments" : {
+        "name" : "Service.validate"
+      },
+      "name" : "callers"
+    },
+    "response" : "{\"content\":[{\"text\":\"Api.submit Api.java:3\\nWorker.retry Worker.java:3\",\"type\":\"text\"}]}",
+    "tokens" : 24
+  } ],
+  "ms" : 22,
+  "pass" : true,
+  "task" : {
+    "prompt" : "Find direct callers of Service.validate",
+    "tool" : "callers",
+    "start" : "Service.validate",
+    "expected" : "Api.submit Worker.retry"
+  },
+  "tokens" : 24
+}, {
+  "answer" : [ "Worker.retry", "Service.validate", "Store.save", "Audit.log" ],
+  "calls" : [ {
+    "request" : {
+      "arguments" : {
+        "name" : "Batch.run"
+      },
+      "name" : "trace"
+    },
+    "response" : "{\"content\":[{\"text\":\"Worker.retry Worker.java:3 depth=1\\nService.validate Service.java:3 depth=2\\nStore.save Store.java:3 depth=3\\nAudit.log Audit.java:3 depth=4\",\"type\":\"text\"}]}",
+    "tokens" : 50
+  } ],
+  "ms" : 11,
+  "pass" : true,
+  "task" : {
+    "prompt" : "Trace Batch.run downstream to Audit.log",
+    "tool" : "trace",
+    "start" : "Batch.run",
+    "expected" : "Worker.retry Service.validate Store.save Audit.log"
+  },
+  "tokens" : 50
+}, {
+  "answer" : [ "Service.validate", "Api.submit", "Worker.retry", "Batch.run" ],
+  "calls" : [ {
+    "request" : {
+      "arguments" : {
+        "name" : "Store.save"
+      },
+      "name" : "impact"
+    },
+    "response" : "{\"content\":[{\"text\":\"Service.validate Service.java:3 depth=1\\nApi.submit Api.java:3 depth=2\\nWorker.retry Worker.java:3 depth=2\\nBatch.run Batch.java:3 depth=3\",\"type\":\"text\"}]}",
+    "tokens" : 50
+  } ],
+  "ms" : 12,
+  "pass" : true,
+  "task" : {
+    "prompt" : "Find all upstream callers of Store.save",
+    "tool" : "impact",
+    "start" : "Store.save",
+    "expected" : "Service.validate Api.submit Worker.retry Batch.run"
+  },
+  "tokens" : 50
+}, {
+  "answer" : [ "Refund.validate", "Ledger.save" ],
+  "calls" : [ {
+    "request" : {
+      "arguments" : {
+        "name" : "RefundApi.submit"
+      },
+      "name" : "trace"
+    },
+    "response" : "{\"content\":[{\"text\":\"Refund.validate Refund.java:3 depth=1\\nLedger.save Ledger.java:3 depth=2\",\"type\":\"text\"}]}",
+    "tokens" : 33
+  } ],
+  "ms" : 9,
+  "pass" : true,
+  "task" : {
+    "prompt" : "Trace RefundApi.submit to its terminal method",
+    "tool" : "trace",
+    "start" : "RefundApi.submit",
+    "expected" : "Refund.validate Ledger.save"
+  },
+  "tokens" : 33
+}, {
+  "answer" : [ "Service.java:5", "Store.java:3" ],
+  "calls" : [ {
+    "request" : {
+      "arguments" : {
+        "name" : "Store.save"
+      },
+      "name" : "references"
+    },
+    "response" : "{\"content\":[{\"text\":\"Service.java:5\\nStore.java:3\",\"type\":\"text\"}]}",
+    "tokens" : 20
+  }, {
+    "request" : "git diff",
+    "response" : "diff --git a/Service.java b/Service.java\nindex ae7d38f..0e7493e 100644\n--- a/Service.java\n+++ b/Service.java\n@@ -2,6 +2,6 @@\n final class Service {\n     static String validate(String id) {\n         if (id == null) throw new IllegalArgumentException();\n-        return Store.save(id);\n+        return Store.persist(id);\n     }\n }\ndiff --git a/Store.java b/Store.java\nindex 46d435c..a4693bc 100644\n--- a/Store.java\n+++ b/Store.java\n@@ -1,6 +1,6 @@\n package example;\n final class Store {\n-    static String save(String id) {\n+    static String persist(String id) {\n         if (id == null) throw new IllegalArgumentException();\n         return Audit.log(id);\n     }\n",
+    "tokens" : 183
+  }, {
+    "request" : "compile",
+    "response" : "",
+    "tokens" : 0
+  }, {
+    "request" : "test",
+    "response" : "PASS\n",
+    "tokens" : 2
+  } ],
+  "ms" : 330,
+  "pass" : true,
+  "task" : {
+    "prompt" : "Rename Store.save to persist including callers, keep Ledger.save, compile and test",
+    "tool" : "references",
+    "start" : "Store.save",
+    "expected" : "Service.java:5 Store.java:3"
+  },
+  "tokens" : 205
+} ]
