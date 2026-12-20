@@ -1,0 +1,19 @@
+{
+  "scoped" : true,
+  "changedFiles" : 1,
+  "tree" : "2f23a92bbb8a96f20117b21fd63e6073ab0e57ca",
+  "sources" : "2ebea6b6d7c32b4a1ca4d908291b31be80159564",
+  "graphLines" : 13,
+  "rereadLines" : 0,
+  "shellResponseTokens" : 1091,
+  "graphResponseTokens" : 340,
+  "graphRequestTokens" : 15,
+  "reads" : 2,
+  "readsAfterGraph" : 2,
+  "mcpSucceeded" : 1,
+  "smoke" : 1,
+  "patchEvents" : 1,
+  "interpreterMention" : false,
+  "errors" : 0,
+  "acceptance" : true
+}

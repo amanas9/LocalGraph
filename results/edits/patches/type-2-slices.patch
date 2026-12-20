@@ -1,0 +1,38 @@
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java b/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
+index e906031..c61bc23 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
+@@ -62,7 +62,8 @@ class PetResource {
+             .orElseThrow(() -> new ResourceNotFoundException("Owner " + ownerId + " not found"));
+
++        PetType type = findPetTypeById(petRequest.typeId());
+         final Pet pet = new Pet();
+         owner.addPet(pet);
+-        return save(pet, petRequest);
++        return save(pet, petRequest, type);
+     }
+
+@@ -72,14 +73,19 @@ class PetResource {
+                                   @PathVariable("petId") @Min(1) int petId) {
+         Pet pet = findPetById(petId);
+-        save(pet, petRequest);
++        PetType type = findPetTypeById(petRequest.typeId());
++        save(pet, petRequest, type);
+     }
+
+-    private Pet save(final Pet pet, final PetRequest petRequest) {
++    private PetType findPetTypeById(int typeId) {
++        return petRepository.findPetTypeById(typeId)
++            .orElseThrow(() -> new ResourceNotFoundException("Pet type " + typeId + " not found"));
++    }
++
++    private Pet save(final Pet pet, final PetRequest petRequest, final PetType type) {
+
+         pet.setName(petRequest.name());
+         pet.setBirthDate(petRequest.birthDate());
+
+-        petRepository.findPetTypeById(petRequest.typeId())
+-            .ifPresent(pet::setType);
++        pet.setType(type);
+
+         log.info("Saving pet {}", pet);

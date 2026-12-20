@@ -1,0 +1,40 @@
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/model/Owner.java b/src/main/java/org/springframework/samples/petclinic/customers/model/Owner.java
+index 2a7adc7..b5c4fe6 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/model/Owner.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/model/Owner.java
+@@ -109,4 +109,10 @@ public class Owner {
+     }
+
++    public String getDisplayName() {
++        String first = firstName == null ? "" : firstName.strip();
++        String last = lastName == null ? "" : lastName.strip();
++        return (first + " " + last).strip();
++    }
++
+     public String getAddress() {
+         return this.address;
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java b/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java
+index 029b804..894073a 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java
+@@ -62,6 +62,5 @@ public class Pet {
+             .append("birthDate", this.getBirthDate())
+             .append("type", this.getType().getName())
+-            .append("ownerFirstname", this.getOwner().getFirstName())
+-            .append("ownerLastname", this.getOwner().getLastName())
++            .append("owner", owner == null ? "" : owner.getDisplayName())
+             .toString();
+     }
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java b/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java
+index 6726228..d2d7d2a 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java
+@@ -40,5 +40,7 @@ record PetDetails(
+ ) {
+     public PetDetails(Pet pet) {
+-        this(pet.getId(), pet.getName(), pet.getOwner().getFirstName() + " " + pet.getOwner().getLastName(), pet.getBirthDate(), pet.getType());
++        this(pet.getId(), pet.getName(),
++            pet.getOwner() == null ? "" : pet.getOwner().getDisplayName(),
++            pet.getBirthDate(), pet.getType());
+     }
+ }

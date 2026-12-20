@@ -1,0 +1,24 @@
+{
+  "task" : "chip",
+  "arm" : "source",
+  "round" : 1,
+  "elapsedMs" : 28694,
+  "indexMs" : 0,
+  "exit" : 0,
+  "usage" : {
+    "input_tokens" : 61115,
+    "cached_input_tokens" : 56402,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 706,
+    "reasoning_output_tokens" : 0
+  },
+  "shell" : 3,
+  "mcp" : 0,
+  "tools" : 4,
+  "fileChanges" : 1,
+  "errors" : 0,
+  "passedSmoke" : 1,
+  "reads" : 2,
+  "shellChars" : 5045,
+  "graphChars" : 0
+}

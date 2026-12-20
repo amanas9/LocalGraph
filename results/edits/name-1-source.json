@@ -1,0 +1,24 @@
+{
+  "task" : "name",
+  "arm" : "source",
+  "round" : 1,
+  "elapsedMs" : 24564,
+  "indexMs" : 0,
+  "exit" : 0,
+  "usage" : {
+    "input_tokens" : 64121,
+    "cached_input_tokens" : 58706,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 571,
+    "reasoning_output_tokens" : 0
+  },
+  "shell" : 3,
+  "mcp" : 0,
+  "tools" : 4,
+  "fileChanges" : 1,
+  "errors" : 0,
+  "passedSmoke" : 1,
+  "reads" : 1,
+  "shellChars" : 8960,
+  "graphChars" : 0
+}

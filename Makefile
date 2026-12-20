@@ -127,3 +127,19 @@ service-package: service-test
 service-report: service
 	javac --release 21 -cp '$(SERVICE_CP)' -d target/service-tests tests/ServiceReport.java
 	java -cp '$(SERVICE_CP)' ServiceReport
+
+EDIT_CP := target/localgraph/*:target/localgraph/lib/*:target/edit-classes:lib/jtokkit.jar
+.PHONY: edit-build edit-check edit-report edit-trials
+edit-build: service
+	@mkdir -p target/edit-classes
+	javac --release 21 -cp '$(EDIT_CP)' -d target/edit-classes tests/edits/Edits.java tests/edits/Slices.java tests/edits/EditServer.java tests/edits/EditChecks.java tests/edits/EditReport.java
+edit-check: edit-build
+	shasum -a 256 -c results/spring/deps.sha256
+	java -cp '$(EDIT_CP)' EditChecks replay
+edit-report: edit-build
+	java -cp '$(EDIT_CP)' EditReport
+edit-trials: edit-build
+	shasum -a 256 -c results/spring/deps.sha256
+	java -cp '$(EDIT_CP)' Edits
+	java -cp '$(EDIT_CP)' EditChecks
+	java -cp '$(EDIT_CP)' EditReport

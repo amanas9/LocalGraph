@@ -1,0 +1,84 @@
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java b/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java
+index 029b804..deb1778 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java
+@@ -41,6 +41,9 @@ public class Pet {
+     @Column(name = "name")
+     private String name;
+
++    @Column(name = "microchip")
++    private String microchip;
++
+     @Column(name = "birth_date")
+     @Temporal(TemporalType.DATE)
+     private Date birthDate;
+@@ -74,6 +77,10 @@ public class Pet {
+         return this.name;
+     }
+
++    public String getMicrochip() {
++        return this.microchip;
++    }
++
+     public Date getBirthDate() {
+         return this.birthDate;
+     }
+@@ -94,6 +101,10 @@ public class Pet {
+         this.name = name;
+     }
+
++    public void setMicrochip(String microchip) {
++        this.microchip = microchip == null || microchip.isBlank() ? null : microchip.strip();
++    }
++
+     public void setBirthDate(Date birthDate) {
+         this.birthDate = birthDate;
+     }
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java b/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java
+index 6726228..76aab01 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java
+@@ -36,9 +36,12 @@ record PetDetails(
+     @DateTimeFormat(pattern = "yyyy-MM-dd")
+     Date birthDate,
+
+-    PetType type
++    PetType type,
++
++    String microchip
+ ) {
+     public PetDetails(Pet pet) {
+-        this(pet.getId(), pet.getName(), pet.getOwner().getFirstName() + " " + pet.getOwner().getLastName(), pet.getBirthDate(), pet.getType());
++        this(pet.getId(), pet.getName(), pet.getOwner().getFirstName() + " " + pet.getOwner().getLastName(),
++            pet.getBirthDate(), pet.getType(), pet.getMicrochip());
+     }
+ }
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/web/PetRequest.java b/src/main/java/org/springframework/samples/petclinic/customers/web/PetRequest.java
+index e2f451e..b97ddef 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/web/PetRequest.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/web/PetRequest.java
+@@ -29,7 +29,10 @@ record PetRequest(
+                   @PastOrPresent Date birthDate,
+                   @Size(min = 1)
+                   String name,
+-                  int typeId
++                  int typeId,
++                  String microchip
+ ) {
+-
++    PetRequest(Date birthDate, String name, int typeId) {
++        this(birthDate, name, typeId, null);
++    }
+ }
+diff --git a/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java b/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
+index e906031..b354898 100644
+--- a/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
++++ b/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
+@@ -77,6 +77,7 @@ class PetResource {
+     private Pet save(final Pet pet, final PetRequest petRequest) {
+
+         pet.setName(petRequest.name());
++        pet.setMicrochip(petRequest.microchip());
+         pet.setBirthDate(petRequest.birthDate());
+
+         petRepository.findPetTypeById(petRequest.typeId())

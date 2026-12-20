@@ -1,5 +1,7 @@
 # LocalGraph for Java 21
 
+[End-to-end Java edit benchmark](results/edits/REPORT.md) · [Protocol and replay](EDIT-BENCHMARK.md)
+
 [Single-service Java 21 package and setup](SERVICE.md) · [Service benchmarks](results/service/REPORT.md)
 
 [Spring startup, memory and handoff tests](SPRING.md) · [Measured Codex results](results/spring/REPORT.md)
