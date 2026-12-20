@@ -1,0 +1,6 @@
+.env
+lib/
+target/
+*.scip
+*.class
+.DS_Store
