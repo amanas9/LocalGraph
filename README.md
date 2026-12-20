@@ -1,5 +1,7 @@
 # LocalGraph for Java 21
 
+[Google Gson benchmark and Neo4j Browser guide](GSON.md)
+
 [Measured results](results/REPORT.md) · [Graph checks and Codex response](results/verification.txt)
 
 This Mac runs a Java 21 stdio MCP server backed by a local Neo4j Community database. It serves the synthetic Java example at commit `5e64882444e1bb1c69473c65fb248a9774c5198d`. It does not scan the active Codex workspace. No GitHub checkout, hosted inference or private source is needed. The graph is a local analogue of the SpannerCG idea.

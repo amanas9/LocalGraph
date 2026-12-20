@@ -1,0 +1,26 @@
+{
+  "answer" : {
+    "A" : [ 470, 756, 1053, 1136, 1374 ],
+    "B" : [ 290, 310, 413, 434, 449, 468, 481, 502, 521, 536, 565 ],
+    "C" : [ 228, 452 ],
+    "D" : [ 104, 228 ],
+    "E" : 5
+  },
+  "elapsedMs" : 18025,
+  "events" : {
+    "agent_message" : 2,
+    "command_execution" : 3,
+    "tool_call" : 3
+  },
+  "exactEditAndSmoke" : true,
+  "mcp" : [ ],
+  "passed" : 5,
+  "trial" : "baseline1",
+  "usage" : {
+    "input_tokens" : 51779,
+    "cached_input_tokens" : 46274,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 366,
+    "reasoning_output_tokens" : 0
+  }
+}

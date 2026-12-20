@@ -1,0 +1,27 @@
+{
+  "answer" : {
+    "A" : [ 470, 756, 1053, 1136, 1374 ],
+    "B" : [ 290, 310, 413, 434, 449, 468, 481, 502, 521, 536, 565 ],
+    "C" : [ 228, 452 ],
+    "D" : [ 104, 228 ],
+    "E" : 5
+  },
+  "elapsedMs" : 23544,
+  "events" : {
+    "agent_message" : 2,
+    "command_execution" : 2,
+    "mcp_tool_call" : 4,
+    "tool_call" : 5
+  },
+  "exactEditAndSmoke" : true,
+  "mcp" : [ "localgraph_gson.callers JsonReader.checkLenient completed", "localgraph_gson.callers JsonWriter.writeDeferredName completed", "localgraph_gson.callers ReflectionHelper.makeAccessible completed", "localgraph_gson.impact ReflectiveTypeAdapterFactory.getFieldNames completed" ],
+  "passed" : 5,
+  "trial" : "graph1",
+  "usage" : {
+    "input_tokens" : 72932,
+    "cached_input_tokens" : 68496,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 443,
+    "reasoning_output_tokens" : 0
+  }
+}

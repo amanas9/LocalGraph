@@ -25,3 +25,14 @@ benchmark: build
 	java -cp '$(CP)' Bench graph
 	java -cp '$(CP)' Report
 .PHONY: build baseline verify graph codex-check report benchmark
+gson-index: build
+	java -cp '$(CP)' GsonIndex
+gson-baseline: build
+	java -cp '$(CP)' GsonTrial baseline 1 3
+gson-graph: build
+	java -cp '$(CP)' GsonTrial graph 1 3
+gson-report: build
+	java -cp '$(CP)' GsonReport
+gson-check: build
+	java -cp '$(CP)' Client gson
+.PHONY: gson-index gson-baseline gson-graph gson-report gson-check

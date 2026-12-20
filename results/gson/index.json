@@ -1,0 +1,14 @@
+{
+  "JsonReader.checkLenient" : "JsonReader.doPeek com/google/gson/stream/JsonReader.java:470\nJsonReader.isLiteral com/google/gson/stream/JsonReader.java:756\nJsonReader.nextNonWhitespace com/google/gson/stream/JsonReader.java:1374\nJsonReader.nextUnquotedValue com/google/gson/stream/JsonReader.java:1053\nJsonReader.skipUnquotedValue com/google/gson/stream/JsonReader.java:1136",
+  "JsonReader.skipQuotedValue" : "com/google/gson/stream/JsonReader.java:1108\ncom/google/gson/stream/JsonReader.java:1284\ncom/google/gson/stream/JsonReader.java:1287\ncom/google/gson/stream/JsonReader.java:1297\ncom/google/gson/stream/JsonReader.java:1304",
+  "JsonWriter.writeDeferredName" : "JsonWriter.beginArray com/google/gson/stream/JsonWriter.java:290\nJsonWriter.beginObject com/google/gson/stream/JsonWriter.java:310\nJsonWriter.jsonValue com/google/gson/stream/JsonWriter.java:434\nJsonWriter.nullValue com/google/gson/stream/JsonWriter.java:449\nJsonWriter.value com/google/gson/stream/JsonWriter.java:413\nJsonWriter.value com/google/gson/stream/JsonWriter.java:468\nJsonWriter.value com/google/gson/stream/JsonWriter.java:481\nJsonWriter.value com/google/gson/stream/JsonWriter.java:502\nJsonWriter.value com/google/gson/stream/JsonWriter.java:521\nJsonWriter.value com/google/gson/stream/JsonWriter.java:536\nJsonWriter.value com/google/gson/stream/JsonWriter.java:565",
+  "ReflectionHelper.makeAccessible" : "RecordAdapter.<init> com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:452\nReflectiveTypeAdapterFactory.getBoundFields com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:228",
+  "ReflectiveTypeAdapterFactory.getFieldNames" : "ReflectiveTypeAdapterFactory.getBoundFields com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:228 depth=1\nReflectiveTypeAdapterFactory.create com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:104 depth=2",
+  "buildMs" : 2459,
+  "calls" : 1108,
+  "files" : 75,
+  "methods" : 728,
+  "occurrences" : 19341,
+  "scope" : "google/gson@2ce6a6106c22bf0cce2e39f68b0da2f117d6e66b",
+  "writeMs" : 7987
+}

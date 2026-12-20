@@ -53,6 +53,11 @@ class Client {
             var result=rpc("mcpServer/tool/call",Map.of("threadId",thread.at("/thread/id").asText(),"server","localgraph","tool","callers","arguments",Map.of("name","Service.validate")));
             System.out.println(result);
             Verify.check(result.toString().contains("Api.submit")&&result.toString().contains("Worker.retry"),result);
+            if(args.length>0&&args[0].equals("gson")){
+                var gson=rpc("mcpServer/tool/call",Map.of("threadId",thread.at("/thread/id").asText(),"server","localgraph_gson","tool","impact","arguments",Map.of("name","ReflectiveTypeAdapterFactory.getFieldNames")));
+                System.out.println(gson);
+                Verify.check(gson.toString().contains("java:228 depth=1")&&gson.toString().contains("java:104 depth=2"),gson);
+            }
         }finally{stop();}
     }
 }

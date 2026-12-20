@@ -13,7 +13,7 @@ import org.scip_code.scip.Index;
 class Graph {
     static final ObjectMapper JSON=new ObjectMapper().enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS);
     static final HttpClient HTTP=HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
-    static final String SCOPE="localgraph-fixture@"+Bench.REV;
+    static final String SCOPE=System.getProperty("graph.scope","localgraph-fixture@"+Bench.REV);
     static Map<String,Object> stmt(String cypher,Map<String,?> params){
         return Map.of("statement",cypher,"parameters",params);
     }
@@ -79,7 +79,7 @@ class Graph {
                         long end=node.getBody()==null?pos.getEndPosition(unit,node):pos.getStartPosition(unit,node.getBody());
                         boolean ctor=el.getKind()==ElementKind.CONSTRUCTOR;
                         String marker=ctor?"#`<init>`(":"#"+node.getName()+"(";
-                        var defs=local.stream().filter(o->o.def&&o.id.contains(marker)&&offset(o)>=start&&offset(o)<end).toList();
+                        var defs=local.stream().filter(o->o.def&&o.id.endsWith(").")&&o.id.contains(marker)&&offset(o)>=start&&offset(o)<end).toList();
                         if(defs.size()!=1)return null;
                         var def=defs.getFirst();
                         var m=new Method(def.id,el.getEnclosingElement().getSimpleName()+"."+node.getName(),file,def.line+1);

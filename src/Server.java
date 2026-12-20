@@ -11,7 +11,7 @@ class Server {
             case "trace" -> "List downstream callees by minimum depth up to 8";
             default -> "List direct "+tool;
         };
-        return Map.of("name",tool,"description",help+". Synthetic example fixture only. Compile-time targets, 50 rows maximum.",
+        return Map.of("name",tool,"description",help+". "+(Graph.SCOPE.equals(GsonTrial.SCOPE)?"Google Gson 2.10.1":"Synthetic example fixture")+". Compile-time targets, 50 rows maximum.",
             "annotations",Map.of("readOnlyHint",true,"openWorldHint",false),
             "inputSchema",Map.of("type","object","properties",Map.of("name",Map.of("type","string","description","Class.method or SCIP id","minLength",1,"maxLength",512)),
                 "required",List.of("name"),"additionalProperties",false));
