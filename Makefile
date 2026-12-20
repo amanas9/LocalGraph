@@ -36,3 +36,6 @@ gson-report: build
 gson-check: build
 	java -cp '$(CP)' Client gson
 .PHONY: gson-index gson-baseline gson-graph gson-report gson-check
+.PHONY: gson-audit
+gson-audit: build
+	java -cp '$(CP)' GsonAudit

@@ -38,3 +38,13 @@ Three fresh Codex sessions per arm ran sequentially with conventional search fir
 Each JSON summary stores provider-reported usage, elapsed time, completed event counts, MCP calls, answers and checks. Input includes cached tokens. Output includes reasoning, reported as zero. Timings include CLI startup and model interaction through exit. Setup outside the session, compilation and tests are separate. All six edits matched the exact five-line substitution, compiled under Java 21 and passed record round-trip and quoted, escaped and nested JSON skipping checks. The full upstream Maven test suite was outside this dependency-free run.
 
 Raw CLI events stay under ignored target directories. Repeated calls are counted. All 16 Gson MCP operations completed. The model could also inspect source. There was no enforced tool budget. The sample is small, individual ranges overlap and the two arms ran in blocks. The measured increase in total tokens does not establish a general cost difference. No price conversion or break-even estimate is justified by these trials.
+
+## Why the agent used more tokens
+
+[Token audit](results/gson/AUDIT.md) reconciles the saved session totals. Run `make gson-audit` with the original local timing and event files. The CLI supplies one usage record per session here, so neither schema overhead nor the exact marginal cost of each operation is observable.
+
+The graph runs returned about half as much visible tool text. They used 14 outer tool calls versus 11. Every three-call session was conventional. Among the five-call sessions the conventional run actually had the highest total, with two extra rename commands to handle backup files. This pattern is consistent with repeated context during additional tool rounds and does not isolate a causal MCP cost.
+
+All three graph runs also searched source for some of the same methods. Graph trials 2 and 3 followed the upstream chain via three callers queries instead of one impact query. These were sometimes grouped in a single outer call. The edit also introduced variability unrelated to navigation. Despite the Java-only prompt, the CLI used shell editing tools and graph trial 2 included a Perl substitution. All checked-in implementation and tests are Java 21.
+
+For a controlled follow-up, split navigation from editing, run the edit in the Java harness, interleave arms, and compare one batched graph lookup against batched source search. Measure full usage again before claiming agent savings.
