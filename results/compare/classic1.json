@@ -1,0 +1,115 @@
+{
+  "arm" : "classic",
+  "round" : 1,
+  "model" : "gpt-6.3-astra",
+  "agentMs" : 16608,
+  "editTestMs" : 1073,
+  "passed" : 5,
+  "renameAndSmoke" : true,
+  "visibleEstimate" : 408,
+  "usage" : {
+    "input_tokens" : 46366,
+    "cached_input_tokens" : 42716,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 279,
+    "reasoning_output_tokens" : 0
+  },
+  "answer" : {
+    "A" : [ 470, 756, 1053, 1136, 1374 ],
+    "B" : [ 290, 310, 413, 434, 449, 468, 481, 502, 521, 536, 565 ],
+    "C" : [ 228, 452 ],
+    "D" : [ 104, 228 ],
+    "E" : [ 1108, 1284, 1287, 1297, 1304 ]
+  },
+  "events" : {
+    "agent_message" : 2,
+    "mcp_tool_call" : 5,
+    "tool_call" : 3
+  },
+  "mcp" : [ {
+    "id" : "item_4",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_gson",
+    "tool" : "callers",
+    "arguments" : {
+      "name" : "JsonWriter.writeDeferredName"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "JsonWriter.beginArray com/google/gson/stream/JsonWriter.java:290\nJsonWriter.beginObject com/google/gson/stream/JsonWriter.java:310\nJsonWriter.jsonValue com/google/gson/stream/JsonWriter.java:434\nJsonWriter.nullValue com/google/gson/stream/JsonWriter.java:449\nJsonWriter.value com/google/gson/stream/JsonWriter.java:413\nJsonWriter.value com/google/gson/stream/JsonWriter.java:468\nJsonWriter.value com/google/gson/stream/JsonWriter.java:481\nJsonWriter.value com/google/gson/stream/JsonWriter.java:502\nJsonWriter.value com/google/gson/stream/JsonWriter.java:521\nJsonWriter.value com/google/gson/stream/JsonWriter.java:536\nJsonWriter.value com/google/gson/stream/JsonWriter.java:565"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_5",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_gson",
+    "tool" : "callers",
+    "arguments" : {
+      "name" : "JsonReader.checkLenient"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "JsonReader.doPeek com/google/gson/stream/JsonReader.java:470\nJsonReader.isLiteral com/google/gson/stream/JsonReader.java:756\nJsonReader.nextNonWhitespace com/google/gson/stream/JsonReader.java:1374\nJsonReader.nextUnquotedValue com/google/gson/stream/JsonReader.java:1053\nJsonReader.skipUnquotedValue com/google/gson/stream/JsonReader.java:1136"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_6",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_gson",
+    "tool" : "references",
+    "arguments" : {
+      "name" : "JsonReader.skipQuotedValue"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "com/google/gson/stream/JsonReader.java:1108\ncom/google/gson/stream/JsonReader.java:1284\ncom/google/gson/stream/JsonReader.java:1287\ncom/google/gson/stream/JsonReader.java:1297\ncom/google/gson/stream/JsonReader.java:1304"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_7",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_gson",
+    "tool" : "callers",
+    "arguments" : {
+      "name" : "ReflectionHelper.makeAccessible"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "RecordAdapter.<init> com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:452\nReflectiveTypeAdapterFactory.getBoundFields com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:228"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_8",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_gson",
+    "tool" : "impact",
+    "arguments" : {
+      "name" : "ReflectiveTypeAdapterFactory.getFieldNames"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "ReflectiveTypeAdapterFactory.getBoundFields com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:228 depth=1\nReflectiveTypeAdapterFactory.create com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:104 depth=2"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  } ]
+}

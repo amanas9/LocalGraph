@@ -39,3 +39,12 @@ gson-check: build
 .PHONY: gson-audit
 gson-audit: build
 	java -cp '$(CP)' GsonAudit
+.PHONY: compare compare-check
+compare-check: build
+	java -cp '$(CP)' BatchTest
+compare: compare-check
+	java -cp '$(CP)' Compare
+	java -cp '$(CP)' CompareReport
+.PHONY: compare-report
+compare-report: build
+	java -cp '$(CP)' CompareReport

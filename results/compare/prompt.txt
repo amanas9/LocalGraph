@@ -1,0 +1,11 @@
+Benchmark on public Gson 2.10.1 production Java sources in the current directory.
+Use localgraph_gson MCP if available for navigation, otherwise Git grep or standard local search. Source reads are allowed in both cases.
+Work only in this directory. No downloads, network, additional agents or installs. Use only Java 21 for any code.
+Find the distinct direct caller declaration line numbers (first line of method signature, constructors included, overloads separately)
+for A JsonReader.checkLenient, B JsonWriter.writeDeferredName, C ReflectionHelper.makeAccessible.
+D Find all transitive upstream caller declaration lines of ReflectiveTypeAdapterFactory.getFieldNames including direct callers.
+E Identify all lines to rename JsonReader.skipQuotedValue to skipQuotedString, including its declaration and every call.
+The Java harness applies the rename at your lines, then compiles and tests it. Do not edit files yourself.
+Batch independent lookups when possible. Use transitive lookup for upstream callers if available.
+Avoid repeating successful searches. Inspect source if needed to resolve ambiguity.
+Return only one JSON object with keys A,B,C,D,E, each a sorted array of distinct 1-based line numbers.

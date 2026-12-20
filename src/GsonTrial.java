@@ -45,7 +45,7 @@ class GsonTrial {
         var cmd=new ArrayList<>(List.of("codex","exec","--json","--ephemeral","--ignore-user-config","--no-subagents","-s","workspace-write","-m","gpt-6.3-astra","-c","model_reasoning_effort=\"low\""));
         if(arm.equals("graph")){
             cmd.add("-c");
-            cmd.add("mcp_servers.localgraph_gson={command='"+javaBin()+"',args=['-Dgraph.home="+Bench.ROOT+"','-Dgraph.scope="+SCOPE+"','-cp','"+Bench.ROOT+"/target/classes:"+Bench.ROOT+"/lib/*','Server']}");
+            cmd.add("mcp_servers.localgraph_gson={command='"+javaBin()+"',args=['-Dgraph.mode=classic','-Dgraph.home="+Bench.ROOT+"','-Dgraph.scope="+SCOPE+"','-cp','"+Bench.ROOT+"/target/classes:"+Bench.ROOT+"/lib/*','Server']}");
         }
         cmd.add(prompt);
         long start=System.nanoTime();

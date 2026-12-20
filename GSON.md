@@ -48,3 +48,29 @@ The graph runs returned about half as much visible tool text. They used 14 outer
 All three graph runs also searched source for some of the same methods. Graph trials 2 and 3 followed the upstream chain via three callers queries instead of one impact query. These were sometimes grouped in a single outer call. The edit also introduced variability unrelated to navigation. Despite the Java-only prompt, the CLI used shell editing tools and graph trial 2 included a Perl substitution. All checked-in implementation and tests are Java 21.
 
 For a controlled follow-up, split navigation from editing, run the edit in the Java harness, interleave arms, and compare one batched graph lookup against batched source search. Measure full usage again before claiming agent savings.
+
+## Three-way comparison with compact batches
+
+[Session results](results/compare/REPORT.md) · [Identical prompt](results/compare/prompt.txt)
+
+The registered localgraph_gson server offers the six detailed tools plus batch_lines in new sessions. Use the latter for line-number questions on this indexed Gson revision. For example, ask Codex to call localgraph_gson batch_lines with these arguments.
+
+```json
+{"queries":["callers ReflectionHelper.makeAccessible","impact ReflectiveTypeAdapterFactory.getFieldNames","references JsonReader.skipQuotedValue"]}
+```
+
+The result contains one sorted array of distinct line numbers per input, in order. The three answers above are `[[228,452],[104,228],[1108,1284,1287,1297,1304]]`. Each request groups up to 12 parameterized statements in one Neo4j HTTP transaction. Callers and callees are direct. Impact and trace traverse up to eight hops. References include declarations. Missing or ambiguous names and results over 50 lines are marked explicitly. Use search for a full SCIP ID when a name is ambiguous. This projection omits paths and merges equal line numbers across files. Use detailed tools when file identity or individual call sites matter.
+
+### Replay and interpret
+
+* Run `make compare-report` offline to recalculate from the nine summaries. Run `make compare-check` against the running local graph to validate the answer key and error cases. Run `make gson-check` to test the registered servers through Codex.
+* With the original checkout and indexed database present, `make compare` consumes signed-in Codex usage and replaces the nine comparison outputs. The original six trial summaries remain separate. The requested model is gpt-6.3-astra at low reasoning effort. The CLI uses fresh ephemeral sessions, read-only access to clean public source copies, and default cache and context settings. The service controls backend version and cache hits.
+* Each round rotates the order by one place starting with conventional search (baseline), the six original detailed tools (classic), and just batch_lines (batch). The benchmark isolates the compact tool by hiding the six other tools in batch mode. Ordinary interactive sessions expose all seven, so their discovery overhead and tool choices can differ. The baseline ignores user configuration and has no graph server.
+* The same prompt asks every arm to group independent work and skip redundant verification. All return declaration lines for four questions and a list of rename locations. The Java 21 harness uses only the proposed lines to apply the edit and checks the exact source tree, compiles the module on the classpath, and runs GsonSmoke. The model can read source throughout. This differs from the earlier experiment in which the model performed edits. Compare within these nine sessions.
+* The primary measure is summed Codex input plus output for three five-task sessions per approach. Cached input and reasoning are already included in their respective totals. Compilation and tests run locally and consume no model tokens. Timings exclude indexing and staging. This experiment measures the combined effect of the tool interface and compact output on a narrow set of questions. It cannot isolate each optimization or establish billing savings.
+
+### Observations from the nine recorded sessions
+
+Batch used 30,036 fewer total tokens than classic and 3,852 more than search. Against search it saved 4,513 uncached input and 293 output tokens, offset by 8,658 more cached input tokens. Median batch usage was 5.6% below search. All 45 answers passed, including nine exact edits and smoke tests.
+
+Each batch session issued one MCP call for five queries. Two finished in three outer tool calls. In the second session Codex also inspected the five rename lines with a shell command, reaching four outer calls and 57,123 tokens. This session remains in the comparison. Each classic session issued five MCP calls, often grouped together. An individual MCP operation does not necessarily require another model request. There is no per-request usage breakdown to isolate the cost of the extra check. With three sessions per approach these are workload-specific observations.

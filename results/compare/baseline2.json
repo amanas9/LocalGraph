@@ -1,0 +1,30 @@
+{
+  "arm" : "baseline",
+  "round" : 2,
+  "model" : "gpt-6.3-astra",
+  "agentMs" : 19560,
+  "editTestMs" : 1218,
+  "passed" : 5,
+  "renameAndSmoke" : true,
+  "visibleEstimate" : 1489,
+  "usage" : {
+    "input_tokens" : 48293,
+    "cached_input_tokens" : 44040,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 358,
+    "reasoning_output_tokens" : 0
+  },
+  "answer" : {
+    "A" : [ 470, 756, 1053, 1136, 1374 ],
+    "B" : [ 290, 310, 413, 434, 449, 468, 481, 502, 521, 536, 565 ],
+    "C" : [ 228, 452 ],
+    "D" : [ 104, 228 ],
+    "E" : [ 1108, 1284, 1287, 1297, 1304 ]
+  },
+  "events" : {
+    "agent_message" : 2,
+    "command_execution" : 3,
+    "tool_call" : 3
+  },
+  "mcp" : [ ]
+}

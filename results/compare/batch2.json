@@ -1,0 +1,48 @@
+{
+  "arm" : "batch",
+  "round" : 2,
+  "model" : "gpt-6.3-astra",
+  "agentMs" : 19683,
+  "editTestMs" : 1045,
+  "passed" : 5,
+  "renameAndSmoke" : true,
+  "visibleEstimate" : 112,
+  "usage" : {
+    "input_tokens" : 56810,
+    "cached_input_tokens" : 53836,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 313,
+    "reasoning_output_tokens" : 15
+  },
+  "answer" : {
+    "A" : [ 470, 756, 1053, 1136, 1374 ],
+    "B" : [ 290, 310, 413, 434, 449, 468, 481, 502, 521, 536, 565 ],
+    "C" : [ 228, 452 ],
+    "D" : [ 104, 228 ],
+    "E" : [ 1108, 1284, 1287, 1297, 1304 ]
+  },
+  "events" : {
+    "agent_message" : 2,
+    "command_execution" : 1,
+    "mcp_tool_call" : 1,
+    "tool_call" : 4
+  },
+  "mcp" : [ {
+    "id" : "item_4",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_gson",
+    "tool" : "batch_lines",
+    "arguments" : {
+      "queries" : [ "callers JsonReader.checkLenient", "callers JsonWriter.writeDeferredName", "callers ReflectionHelper.makeAccessible", "impact ReflectiveTypeAdapterFactory.getFieldNames", "references JsonReader.skipQuotedValue" ]
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "[[470,756,1053,1136,1374],[290,310,413,434,449,468,481,502,521,536,565],[228,452],[104,228],[1108,1284,1287,1297,1304]]"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  } ]
+}

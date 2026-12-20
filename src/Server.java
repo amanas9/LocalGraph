@@ -3,6 +3,7 @@ import java.util.*;
 import com.fasterxml.jackson.databind.JsonNode;
 
 class Server {
+    static final String mode=System.getProperty("graph.mode",Graph.SCOPE.equals(GsonTrial.SCOPE)?"both":"classic");
     static Map<String,Object> schema(String tool){
         String help=switch(tool){
             case "search" -> "Find methods by substring, including SCIP ids";
@@ -25,9 +26,17 @@ class Server {
                     "capabilities",Map.of("tools",Map.of()),"serverInfo",Map.of("name","localgraph","version","1.0.0"));
             }
             case "ping" -> Map.of();
-            case "tools/list" -> Map.of("tools",Graph.tools.stream().map(Server::schema).toList());
+            case "tools/list" -> {
+                var tools=new ArrayList<Object>();
+                if(!mode.equals("classic"))tools.add(BatchLines.schema());
+                if(!mode.equals("batch"))tools.addAll(Graph.tools.stream().map(Server::schema).toList());
+                yield Map.of("tools",tools);
+            }
             case "tools/call" -> {
                 var a=p.path("arguments");
+                if(!mode.equals("classic")&&BatchLines.NAME.equals(p.path("name").asText()))
+                    yield Map.of("content",List.of(Map.of("type","text","text",BatchLines.run(Graph.SCOPE,a))));
+                if(mode.equals("batch"))throw new IllegalArgumentException();
                 if(!a.path("name").isTextual()||a.size()!=1)throw new IllegalArgumentException();
                 String text=Graph.query(Graph.SCOPE,p.path("name").asText(),a.get("name").textValue());
                 yield Map.of("content",List.of(Map.of("type","text","text",text.isEmpty()?"(none)":text)));

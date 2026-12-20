@@ -57,6 +57,12 @@ class Client {
                 var gson=rpc("mcpServer/tool/call",Map.of("threadId",thread.at("/thread/id").asText(),"server","localgraph_gson","tool","impact","arguments",Map.of("name","ReflectiveTypeAdapterFactory.getFieldNames")));
                 System.out.println(gson);
                 Verify.check(gson.toString().contains("java:228 depth=1")&&gson.toString().contains("java:104 depth=2"),gson);
+                var batch=rpc("mcpServer/tool/call",Map.of("threadId",thread.at("/thread/id").asText(),
+                    "server","localgraph_gson","tool","batch_lines","arguments",Map.of("queries",List.of(
+                        "callers ReflectionHelper.makeAccessible","impact ReflectiveTypeAdapterFactory.getFieldNames",
+                        "references JsonReader.skipQuotedValue"))));
+                System.out.println(batch);
+                Verify.check(batch.at("/content/0/text").asText().equals("[[228,452],[104,228],[1108,1284,1287,1297,1304]]"),batch);
             }
         }finally{stop();}
     }

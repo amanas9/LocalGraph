@@ -18,6 +18,9 @@ class Graph {
         return Map.of("statement",cypher,"parameters",params);
     }
     static JsonNode tx(List<?> statements)throws Exception{
+        return results(statements).get(0).get("data");
+    }
+    static JsonNode results(List<?> statements)throws Exception{
         String password=Files.readString(Path.of(System.getProperty("graph.home","."),".env")).strip().split("=",2)[1];
         var request=HttpRequest.newBuilder(URI.create("http://127.0.0.1:7474/db/neo4j/tx/commit"))
             .timeout(Duration.ofSeconds(15)).header("Content-Type","application/json")
@@ -26,7 +29,7 @@ class Graph {
         var response=HTTP.send(request,HttpResponse.BodyHandlers.ofString());
         var body=JSON.readTree(response.body());
         if(response.statusCode()!=200||!body.path("errors").isEmpty())throw new Exception("Neo4j "+response.statusCode()+" "+body.path("errors"));
-        return body.get("results").get(0).get("data");
+        return body.get("results");
     }
     record Occ(String file,String id,boolean def,int line,int col,int endLine,int endCol){}
     record Method(String id,String name,String file,int line){}
