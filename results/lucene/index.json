@@ -1,0 +1,19 @@
+{
+  "calls" : 50863,
+  "crossModuleCalls" : 6602,
+  "importMs" : 2091,
+  "joinMs" : 4337,
+  "methods" : 23749,
+  "moduleMethods" : {
+    "analysis/common" : 3118,
+    "core" : 15332,
+    "demo" : 35,
+    "facet" : 940,
+    "queries" : 2053,
+    "queryparser" : 1460,
+    "sandbox" : 811
+  },
+  "occurrences" : 543036,
+  "scipMs" : 8258,
+  "scope" : "apache/lucene@884954006de769dc43b811267230d625886e6515"
+}

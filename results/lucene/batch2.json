@@ -1,0 +1,104 @@
+{
+  "arm" : "batch",
+  "round" : 2,
+  "model" : "gpt-6.3-astra",
+  "agentMs" : 22753,
+  "passed" : 5,
+  "correct" : 45,
+  "attempted" : 45,
+  "visibleEstimate" : 347,
+  "usage" : {
+    "input_tokens" : 46011,
+    "cached_input_tokens" : 42652,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 614,
+    "reasoning_output_tokens" : 0
+  },
+  "answer" : {
+    "A" : [ "QueryParserBase:465:3", "QueryParserBase:456:4", "SimpleQueryParser:555:4", "SimpleQueryParser:587:4", "MultiFieldQueryParser:83:5", "MultiFieldQueryParser:146:5", "QueryParser:649:5", "QueryParserBase:480:5", "QueryParserBase:802:5", "ExtendableQueryParser:107:5", "SimpleQueryParser:298:5", "SimpleQueryParser:368:5" ],
+    "B" : [ "IndexFiles:230:3", "IndexFiles:206:4", "IndexFiles:212:4", "DirectoryTaxonomyWriter:452:4", "IndexFiles:77:5", "DirectoryTaxonomyWriter:411:5", "DirectoryTaxonomyWriter:381:6", "DirectoryTaxonomyWriter:140:7", "DirectoryTaxonomyWriter:705:7", "ReindexingEnrichedDirectoryTaxonomyWriter:87:7", "TaxonomyMergeUtils:43:8", "DirectoryTaxonomyWriter:264:8" ],
+    "C" : [ "Analyzer:153:3", "TokenStream:142:3", "TokenStream:162:3", "TokenStream:177:3", "Analyzer:120:4", "Analyzer:275:4", "Analyzer:390:4", "Analyzer:399:4", "Analyzer:428:4", "Analyzer:438:4" ],
+    "D" : [ "BytesRef:79:2", "BytesRef:70:3", "BytesRef:176:3", "UnicodeUtil:183:3", "UnicodeUtil:675:3", "ArrayUtil:630:4", "BytesRef:54:4", "UnicodeUtil:195:4", "BytesRef:184:5" ],
+    "E" : [ "SpanNearQuery:119:1", "SpanQuery:33:2" ]
+  },
+  "events" : {
+    "agent_message" : 2,
+    "mcp_tool_call" : 1,
+    "tool_call" : 3
+  },
+  "mcp" : [ {
+    "id" : "item_4",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_lucene",
+    "tool" : "batch_paths",
+    "arguments" : {
+      "queries" : [ {
+        "name" : "QueryBuilder.analyzePhrase",
+        "op" : "impact",
+        "depth" : 5,
+        "prefix" : "queryparser/"
+      }, {
+        "name" : "DocumentsWriter.updateDocuments",
+        "op" : "impact",
+        "depth" : 8,
+        "prefix" : "!core/"
+      }, {
+        "name" : "SearchFiles.addSemanticQuery",
+        "op" : "trace",
+        "depth" : 6,
+        "prefix" : "core/src/java/org/apache/lucene/analysis/"
+      }, {
+        "name" : "DrillDownQuery.term",
+        "op" : "trace",
+        "depth" : 5,
+        "prefix" : "core/src/java/org/apache/lucene/util/"
+      }, {
+        "name" : "SpanNearBuilder.getSpanQuery",
+        "op" : "trace",
+        "depth" : 2,
+        "prefix" : "queries/"
+      } ]
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "[[\"QueryParserBase:465:3\",\"QueryParserBase:456:4\",\"SimpleQueryParser:555:4\",\"SimpleQueryParser:587:4\",\"MultiFieldQueryParser:83:5\",\"MultiFieldQueryParser:146:5\",\"QueryParser:649:5\",\"QueryParserBase:480:5\",\"QueryParserBase:802:5\",\"ExtendableQueryParser:107:5\",\"SimpleQueryParser:298:5\",\"SimpleQueryParser:368:5\"],[\"IndexFiles:230:3\",\"IndexFiles:206:4\",\"IndexFiles:212:4\",\"DirectoryTaxonomyWriter:452:4\",\"IndexFiles:77:5\",\"DirectoryTaxonomyWriter:411:5\",\"DirectoryTaxonomyWriter:381:6\",\"DirectoryTaxonomyWriter:140:7\",\"DirectoryTaxonomyWriter:705:7\",\"ReindexingEnrichedDirectoryTaxonomyWriter:87:7\",\"TaxonomyMergeUtils:43:8\",\"DirectoryTaxonomyWriter:264:8\"],[\"Analyzer:153:3\",\"TokenStream:142:3\",\"TokenStream:162:3\",\"TokenStream:177:3\",\"Analyzer:120:4\",\"Analyzer:275:4\",\"Analyzer:390:4\",\"Analyzer:399:4\",\"Analyzer:428:4\",\"Analyzer:438:4\"],[\"BytesRef:79:2\",\"BytesRef:70:3\",\"BytesRef:176:3\",\"UnicodeUtil:183:3\",\"UnicodeUtil:675:3\",\"ArrayUtil:630:4\",\"BytesRef:54:4\",\"UnicodeUtil:195:4\",\"BytesRef:184:5\"],[\"SpanNearQuery:119:1\",\"SpanQuery:33:2\"]]"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  } ],
+  "scores" : {
+    "A" : {
+      "correct" : 12,
+      "exact" : true,
+      "expected" : 12,
+      "returned" : 12
+    },
+    "B" : {
+      "correct" : 12,
+      "exact" : true,
+      "expected" : 12,
+      "returned" : 12
+    },
+    "C" : {
+      "correct" : 10,
+      "exact" : true,
+      "expected" : 10,
+      "returned" : 10
+    },
+    "D" : {
+      "correct" : 9,
+      "exact" : true,
+      "expected" : 9,
+      "returned" : 9
+    },
+    "E" : {
+      "correct" : 2,
+      "exact" : true,
+      "expected" : 2,
+      "returned" : 2
+    }
+  }
+}

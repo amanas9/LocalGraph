@@ -1,0 +1,62 @@
+{
+  "arm" : "baseline",
+  "round" : 2,
+  "model" : "gpt-6.3-astra",
+  "agentMs" : 48274,
+  "passed" : 4,
+  "correct" : 44,
+  "attempted" : 44,
+  "visibleEstimate" : 7735,
+  "usage" : {
+    "input_tokens" : 116959,
+    "cached_input_tokens" : 105378,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 1433,
+    "reasoning_output_tokens" : 52
+  },
+  "answer" : {
+    "A" : [ "QueryParserBase:465:3", "QueryParserBase:456:4", "QueryParserBase:480:5", "QueryParserBase:802:5", "QueryParser:649:5", "MultiFieldQueryParser:83:5", "MultiFieldQueryParser:146:5", "ExtendableQueryParser:107:5", "SimpleQueryParser:555:4", "SimpleQueryParser:587:4", "SimpleQueryParser:298:5", "SimpleQueryParser:368:5" ],
+    "B" : [ "IndexFiles:230:3", "IndexFiles:206:4", "IndexFiles:212:4", "IndexFiles:77:5", "DirectoryTaxonomyWriter:452:4", "DirectoryTaxonomyWriter:411:5", "DirectoryTaxonomyWriter:381:6", "DirectoryTaxonomyWriter:140:7", "DirectoryTaxonomyWriter:705:7", "DirectoryTaxonomyWriter:264:8", "TaxonomyMergeUtils:43:8" ],
+    "C" : [ "Analyzer:153:3", "TokenStream:177:3", "TokenStream:142:3", "TokenStream:162:3", "Analyzer:428:4", "Analyzer:275:4", "Analyzer:120:4", "Analyzer:438:4", "Analyzer:390:4", "Analyzer:399:4" ],
+    "D" : [ "BytesRef:79:2", "BytesRef:70:3", "UnicodeUtil:675:3", "UnicodeUtil:183:3", "BytesRef:176:3", "UnicodeUtil:195:4", "ArrayUtil:630:4", "BytesRef:54:4", "BytesRef:184:5" ],
+    "E" : [ "SpanNearQuery:119:1", "SpanQuery:33:2" ]
+  },
+  "events" : {
+    "agent_message" : 2,
+    "command_execution" : 6,
+    "tool_call" : 6
+  },
+  "mcp" : [ ],
+  "scores" : {
+    "A" : {
+      "correct" : 12,
+      "exact" : true,
+      "expected" : 12,
+      "returned" : 12
+    },
+    "B" : {
+      "correct" : 11,
+      "exact" : false,
+      "expected" : 12,
+      "returned" : 11
+    },
+    "C" : {
+      "correct" : 10,
+      "exact" : true,
+      "expected" : 10,
+      "returned" : 10
+    },
+    "D" : {
+      "correct" : 9,
+      "exact" : true,
+      "expected" : 9,
+      "returned" : 9
+    },
+    "E" : {
+      "correct" : 2,
+      "exact" : true,
+      "expected" : 2,
+      "returned" : 2
+    }
+  }
+}

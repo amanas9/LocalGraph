@@ -1,0 +1,14 @@
+Apache Lucene 10.1.0 cross-module navigation benchmark. Work only on the staged public Java sources under the current directory.
+Use localgraph_lucene MCP if available, otherwise conventional local source search (rg, git grep, targeted reads).
+No network, installs, other agents, edits, or custom analysis scripts. Batch independent lookups when possible.
+Use compile-time resolved Java calls across modules, including explicit constructor calls, overloads and methods of anonymous classes.
+Ignore external code, runtime dispatch, implicit calls, overrides as edges and method references. Count direct calls as one hop.
+For impact follow callers upstream. For trace follow callees downstream. Include every reachable declaration through the inclusive hop limit,
+once at its shortest distance. Apply the file prefix only to returned declarations, never to intermediate hops. ! means exclude.
+A impact QueryBuilder.analyzePhrase (core util), 5 hops, prefix queryparser/
+B impact DocumentsWriter.updateDocuments, 8 hops, prefix !core/
+C trace SearchFiles.addSemanticQuery, 6 hops, prefix core/src/java/org/apache/lucene/analysis/
+D trace DrillDownQuery.term, 5 hops, prefix core/src/java/org/apache/lucene/util/
+E trace SpanNearBuilder.getSpanQuery, 2 hops, prefix queries/
+Avoid redundant verification when results are complete. Return only a JSON object keyed A,B,C,D,E with arrays of strings
+"FileStem:line:depth", omitting directory and .java. Use the 1-based declaration name line, including for nested types. Order is irrelevant.

@@ -53,6 +53,14 @@ class Client {
             var result=rpc("mcpServer/tool/call",Map.of("threadId",thread.at("/thread/id").asText(),"server","localgraph","tool","callers","arguments",Map.of("name","Service.validate")));
             System.out.println(result);
             Verify.check(result.toString().contains("Api.submit")&&result.toString().contains("Worker.retry"),result);
+            if(args.length>0&&args[0].equals("lucene")){
+                var paths=rpc("mcpServer/tool/call",Map.of("threadId",thread.at("/thread/id").asText(),
+                    "server","localgraph_lucene","tool","batch_paths","arguments",Map.of("queries",List.of(
+                        Map.of("op","trace","name","SpanNearBuilder.getSpanQuery","depth",2,"prefix","queries/")))));
+                System.out.println(paths);
+                var text=paths.at("/content/0/text").asText();
+                Verify.check(text.contains("SpanNearQuery:119:1")&&text.contains("SpanQuery:33:2"),paths);
+            }
             if(args.length>0&&args[0].equals("gson")){
                 var gson=rpc("mcpServer/tool/call",Map.of("threadId",thread.at("/thread/id").asText(),"server","localgraph_gson","tool","impact","arguments",Map.of("name","ReflectiveTypeAdapterFactory.getFieldNames")));
                 System.out.println(gson);

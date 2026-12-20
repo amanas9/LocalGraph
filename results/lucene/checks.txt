@@ -1,0 +1,7 @@
+Both graph modes match javac
+{"content":[{"type":"text","text":"Api.submit Api.java:3\nWorker.retry Worker.java:3"}]}
+{"content":[{"type":"text","text":"[[\"SpanNearQuery:119:1\",\"SpanQuery:33:2\"]]"}]}
+{"content":[{"type":"text","text":"Api.submit Api.java:3\nWorker.retry Worker.java:3"}]}
+{"content":[{"type":"text","text":"ReflectiveTypeAdapterFactory.getBoundFields com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:228 depth=1\nReflectiveTypeAdapterFactory.create com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:104 depth=2"}]}
+{"content":[{"type":"text","text":"[[228,452],[104,228],[1108,1284,1287,1297,1304]]"}]}
+PASS graph checks

@@ -1,0 +1,157 @@
+{
+  "arm" : "classic",
+  "round" : 1,
+  "model" : "gpt-6.3-astra",
+  "agentMs" : 26736,
+  "passed" : 5,
+  "correct" : 45,
+  "attempted" : 45,
+  "visibleEstimate" : 1180,
+  "usage" : {
+    "input_tokens" : 59348,
+    "cached_input_tokens" : 55316,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 770,
+    "reasoning_output_tokens" : 0
+  },
+  "answer" : {
+    "A" : [ "QueryParserBase:465:3", "QueryParserBase:456:4", "SimpleQueryParser:555:4", "SimpleQueryParser:587:4", "MultiFieldQueryParser:83:5", "MultiFieldQueryParser:146:5", "QueryParser:649:5", "QueryParserBase:480:5", "QueryParserBase:802:5", "ExtendableQueryParser:107:5", "SimpleQueryParser:298:5", "SimpleQueryParser:368:5" ],
+    "B" : [ "IndexFiles:230:3", "IndexFiles:206:4", "IndexFiles:212:4", "DirectoryTaxonomyWriter:452:4", "IndexFiles:77:5", "DirectoryTaxonomyWriter:411:5", "DirectoryTaxonomyWriter:381:6", "DirectoryTaxonomyWriter:140:7", "DirectoryTaxonomyWriter:705:7", "ReindexingEnrichedDirectoryTaxonomyWriter:87:7", "TaxonomyMergeUtils:43:8", "DirectoryTaxonomyWriter:264:8" ],
+    "C" : [ "Analyzer:153:3", "TokenStream:142:3", "TokenStream:162:3", "TokenStream:177:3", "Analyzer:120:4", "Analyzer:275:4", "Analyzer:390:4", "Analyzer:399:4", "Analyzer:428:4", "Analyzer:438:4" ],
+    "D" : [ "BytesRef:79:2", "BytesRef:70:3", "BytesRef:176:3", "UnicodeUtil:183:3", "UnicodeUtil:675:3", "ArrayUtil:630:4", "BytesRef:54:4", "UnicodeUtil:195:4", "BytesRef:184:5" ],
+    "E" : [ "SpanNearQuery:119:1", "SpanQuery:33:2" ]
+  },
+  "events" : {
+    "agent_message" : 2,
+    "mcp_tool_call" : 5,
+    "tool_call" : 4
+  },
+  "mcp" : [ {
+    "id" : "item_4",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_lucene",
+    "tool" : "trace",
+    "arguments" : {
+      "name" : "SearchFiles.addSemanticQuery",
+      "depth" : 6,
+      "prefix" : "core/src/java/org/apache/lucene/analysis/"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "Analyzer.tokenStream core/src/java/org/apache/lucene/analysis/Analyzer.java:153 depth=3\nTokenStream.incrementToken core/src/java/org/apache/lucene/analysis/TokenStream.java:142 depth=3\nTokenStream.end core/src/java/org/apache/lucene/analysis/TokenStream.java:162 depth=3\nTokenStream.reset core/src/java/org/apache/lucene/analysis/TokenStream.java:177 depth=3\nAnalyzer.createComponents core/src/java/org/apache/lucene/analysis/Analyzer.java:120 depth=4\nAnalyzer.initReader core/src/java/org/apache/lucene/analysis/Analyzer.java:275 depth=4\nTokenStreamComponents.setReader core/src/java/org/apache/lucene/analysis/Analyzer.java:390 depth=4\nTokenStreamComponents.getTokenStream core/src/java/org/apache/lucene/analysis/Analyzer.java:399 depth=4\nReuseStrategy.getReusableComponents core/src/java/org/apache/lucene/analysis/Analyzer.java:428 depth=4\nReuseStrategy.setReusableComponents core/src/java/org/apache/lucene/analysis/Analyzer.java:438 depth=4"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_5",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_lucene",
+    "tool" : "impact",
+    "arguments" : {
+      "name" : "QueryBuilder.analyzePhrase",
+      "depth" : 5,
+      "prefix" : "queryparser/"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "QueryParserBase.newFieldQuery queryparser/src/java/org/apache/lucene/queryparser/classic/QueryParserBase.java:465 depth=3\nQueryParserBase.getFieldQuery queryparser/src/java/org/apache/lucene/queryparser/classic/QueryParserBase.java:456 depth=4\nSimpleQueryParser.newDefaultQuery queryparser/src/java/org/apache/lucene/queryparser/simple/SimpleQueryParser.java:555 depth=4\nSimpleQueryParser.newPhraseQuery queryparser/src/java/org/apache/lucene/queryparser/simple/SimpleQueryParser.java:587 depth=4\nMultiFieldQueryParser.getFieldQuery queryparser/src/java/org/apache/lucene/queryparser/classic/MultiFieldQueryParser.java:83 depth=5\nMultiFieldQueryParser.getFieldQuery queryparser/src/java/org/apache/lucene/queryparser/classic/MultiFieldQueryParser.java:146 depth=5\nQueryParser.MultiTerm queryparser/src/java/org/apache/lucene/queryparser/classic/QueryParser.java:649 depth=5\nQueryParserBase.getFieldQuery queryparser/src/java/org/apache/lucene/queryparser/classic/QueryParserBase.java:480 depth=5\nQueryParserBase.handleBareTokenQuery queryparser/src/java/org/apache/lucene/queryparser/classic/QueryParserBase.java:802 depth=5\nExtendableQueryParser.getFieldQuery queryparser/src/java/org/apache/lucene/queryparser/ext/ExtendableQueryParser.java:107 depth=5\nSimpleQueryParser.consumePhrase queryparser/src/java/org/apache/lucene/queryparser/simple/SimpleQueryParser.java:298 depth=5\nSimpleQueryParser.consumeToken queryparser/src/java/org/apache/lucene/queryparser/simple/SimpleQueryParser.java:368 depth=5"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_6",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_lucene",
+    "tool" : "trace",
+    "arguments" : {
+      "name" : "DrillDownQuery.term",
+      "depth" : 5,
+      "prefix" : "core/src/java/org/apache/lucene/util/"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "BytesRef.<init> core/src/java/org/apache/lucene/util/BytesRef.java:79 depth=2\nBytesRef.<init> core/src/java/org/apache/lucene/util/BytesRef.java:70 depth=3\nBytesRef.deepCopyOf core/src/java/org/apache/lucene/util/BytesRef.java:176 depth=3\nUnicodeUtil.UTF16toUTF8 core/src/java/org/apache/lucene/util/UnicodeUtil.java:183 depth=3\nUnicodeUtil.maxUTF8Length core/src/java/org/apache/lucene/util/UnicodeUtil.java:675 depth=3\nArrayUtil.copyOfSubArray core/src/java/org/apache/lucene/util/ArrayUtil.java:630 depth=4\nBytesRef.<init> core/src/java/org/apache/lucene/util/BytesRef.java:54 depth=4\nUnicodeUtil.UTF16toUTF8 core/src/java/org/apache/lucene/util/UnicodeUtil.java:195 depth=4\nBytesRef.isValid core/src/java/org/apache/lucene/util/BytesRef.java:184 depth=5"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_7",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_lucene",
+    "tool" : "trace",
+    "arguments" : {
+      "name" : "SpanNearBuilder.getSpanQuery",
+      "depth" : 2,
+      "prefix" : "queries/"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "SpanNearQuery.<init> queries/src/java/org/apache/lucene/queries/spans/SpanNearQuery.java:119 depth=1\nSpanQuery.getField queries/src/java/org/apache/lucene/queries/spans/SpanQuery.java:33 depth=2"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  }, {
+    "id" : "item_8",
+    "type" : "mcp_tool_call",
+    "server" : "localgraph_lucene",
+    "tool" : "impact",
+    "arguments" : {
+      "name" : "DocumentsWriter.updateDocuments",
+      "depth" : 8,
+      "prefix" : "!core/"
+    },
+    "result" : {
+      "content" : [ {
+        "type" : "text",
+        "text" : "IndexFiles.indexDoc demo/src/java/org/apache/lucene/demo/IndexFiles.java:230 depth=3\nIndexFiles.indexDocs demo/src/java/org/apache/lucene/demo/IndexFiles.java:206 depth=4\nIndexFiles$anonymous212.visitFile demo/src/java/org/apache/lucene/demo/IndexFiles.java:212 depth=4\nDirectoryTaxonomyWriter.addCategoryDocument facet/src/java/org/apache/lucene/facet/taxonomy/directory/DirectoryTaxonomyWriter.java:452 depth=4\nIndexFiles.main demo/src/java/org/apache/lucene/demo/IndexFiles.java:77 depth=5\nDirectoryTaxonomyWriter.internalAddCategory facet/src/java/org/apache/lucene/facet/taxonomy/directory/DirectoryTaxonomyWriter.java:411 depth=5\nDirectoryTaxonomyWriter.addCategory facet/src/java/org/apache/lucene/facet/taxonomy/directory/DirectoryTaxonomyWriter.java:381 depth=6\nDirectoryTaxonomyWriter.<init> facet/src/java/org/apache/lucene/facet/taxonomy/directory/DirectoryTaxonomyWriter.java:140 depth=7\nDirectoryTaxonomyWriter.addTaxonomy facet/src/java/org/apache/lucene/facet/taxonomy/directory/DirectoryTaxonomyWriter.java:705 depth=7\nReindexingEnrichedDirectoryTaxonomyWriter.reindexWithNewOrdinalData facet/src/java/org/apache/lucene/facet/taxonomy/directory/ReindexingEnrichedDirectoryTaxonomyWriter.java:87 depth=7\nTaxonomyMergeUtils.merge facet/src/java/org/apache/lucene/facet/taxonomy/TaxonomyMergeUtils.java:43 depth=8\nDirectoryTaxonomyWriter.<init> facet/src/java/org/apache/lucene/facet/taxonomy/directory/DirectoryTaxonomyWriter.java:264 depth=8"
+      } ],
+      "structured_content" : null
+    },
+    "error" : null,
+    "status" : "completed"
+  } ],
+  "scores" : {
+    "A" : {
+      "correct" : 12,
+      "exact" : true,
+      "expected" : 12,
+      "returned" : 12
+    },
+    "B" : {
+      "correct" : 12,
+      "exact" : true,
+      "expected" : 12,
+      "returned" : 12
+    },
+    "C" : {
+      "correct" : 10,
+      "exact" : true,
+      "expected" : 10,
+      "returned" : 10
+    },
+    "D" : {
+      "correct" : 9,
+      "exact" : true,
+      "expected" : 9,
+      "returned" : 9
+    },
+    "E" : {
+      "correct" : 2,
+      "exact" : true,
+      "expected" : 2,
+      "returned" : 2
+    }
+  }
+}

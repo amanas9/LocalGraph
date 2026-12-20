@@ -1,0 +1,7 @@
+{
+  "A" : [ "ExtendableQueryParser:107:5", "MultiFieldQueryParser:146:5", "MultiFieldQueryParser:83:5", "QueryParser:649:5", "QueryParserBase:456:4", "QueryParserBase:465:3", "QueryParserBase:480:5", "QueryParserBase:802:5", "SimpleQueryParser:298:5", "SimpleQueryParser:368:5", "SimpleQueryParser:555:4", "SimpleQueryParser:587:4" ],
+  "B" : [ "DirectoryTaxonomyWriter:140:7", "DirectoryTaxonomyWriter:264:8", "DirectoryTaxonomyWriter:381:6", "DirectoryTaxonomyWriter:411:5", "DirectoryTaxonomyWriter:452:4", "DirectoryTaxonomyWriter:705:7", "IndexFiles:206:4", "IndexFiles:212:4", "IndexFiles:230:3", "IndexFiles:77:5", "ReindexingEnrichedDirectoryTaxonomyWriter:87:7", "TaxonomyMergeUtils:43:8" ],
+  "C" : [ "Analyzer:120:4", "Analyzer:153:3", "Analyzer:275:4", "Analyzer:390:4", "Analyzer:399:4", "Analyzer:428:4", "Analyzer:438:4", "TokenStream:142:3", "TokenStream:162:3", "TokenStream:177:3" ],
+  "D" : [ "ArrayUtil:630:4", "BytesRef:176:3", "BytesRef:184:5", "BytesRef:54:4", "BytesRef:70:3", "BytesRef:79:2", "UnicodeUtil:183:3", "UnicodeUtil:195:4", "UnicodeUtil:675:3" ],
+  "E" : [ "SpanNearQuery:119:1", "SpanQuery:33:2" ]
+}

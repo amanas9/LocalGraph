@@ -23,7 +23,7 @@ class Graph {
     static JsonNode results(List<?> statements)throws Exception{
         String password=Files.readString(Path.of(System.getProperty("graph.home","."),".env")).strip().split("=",2)[1];
         var request=HttpRequest.newBuilder(URI.create("http://127.0.0.1:7474/db/neo4j/tx/commit"))
-            .timeout(Duration.ofSeconds(15)).header("Content-Type","application/json")
+            .timeout(Duration.ofSeconds(60)).header("Content-Type","application/json")
             .header("Authorization","Basic "+Base64.getEncoder().encodeToString(("neo4j:"+password).getBytes()))
             .POST(HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(Map.of("statements",statements)))).build();
         var response=HTTP.send(request,HttpResponse.BodyHandlers.ofString());
@@ -69,10 +69,12 @@ class Graph {
             if(diagnostics.getDiagnostics().stream().anyMatch(d->d.getKind()==Diagnostic.Kind.ERROR))
                 throw new IllegalArgumentException(diagnostics.getDiagnostics().toString());
             Trees trees=Trees.instance(task);
+            var byFile=occurrences.stream().collect(java.util.stream.Collectors.groupingBy(Occ::file));
             var pos=trees.getSourcePositions();
             for(var unit:units){
                 String file=root.toAbsolutePath().relativize(Path.of(unit.getSourceFile().toUri())).toString();
-                var local=occurrences.stream().filter(o->o.file.equals(file)).toList();
+                var local=byFile.getOrDefault(file,List.of());
+                var source=unit.getSourceFile().getCharContent(true);
                 new TreePathScanner<Void,Method>(){
                     long offset(Occ o){return unit.getLineMap().getStartPosition(o.line+1)+o.col;}
                     public Void visitClass(ClassTree node,Method parent){return super.visitClass(node,null);}
@@ -83,9 +85,15 @@ class Graph {
                         boolean ctor=el.getKind()==ElementKind.CONSTRUCTOR;
                         String marker=ctor?"#`<init>`(":"#"+node.getName()+"(";
                         var defs=local.stream().filter(o->o.def&&o.id.endsWith(").")&&o.id.contains(marker)&&offset(o)>=start&&offset(o)<end).toList();
+                        if(defs.isEmpty()&&!ctor&&el.getEnclosingElement().getSimpleName().length()==0){
+                            defs=local.stream().filter(o->o.def&&o.id.startsWith(file+"::local ")&&offset(o)>=start&&offset(o)<end
+                                &&source.subSequence((int)offset(o),(int)offset(o)+o.endCol-o.col).toString().equals(node.getName().toString())).toList();
+                        }
                         if(defs.size()!=1)return null;
                         var def=defs.getFirst();
-                        var m=new Method(def.id,el.getEnclosingElement().getSimpleName()+"."+node.getName(),file,def.line+1);
+                        String owner=el.getEnclosingElement().getSimpleName().toString();
+                        if(owner.isEmpty())owner=Path.of(file).getFileName().toString().replace(".java","")+"$anonymous"+(def.line+1);
+                        var m=new Method(def.id,owner+"."+node.getName(),file,def.line+1);
                         methods.put(el,m);
                         scan(node.getBody(),m);
                         return null;

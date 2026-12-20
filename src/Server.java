@@ -28,12 +28,23 @@ class Server {
             case "ping" -> Map.of();
             case "tools/list" -> {
                 var tools=new ArrayList<Object>();
+                if(Graph.SCOPE.equals(Lucene.scope)){
+                    if(!mode.equals("classic"))tools.add(ModuleQueries.schema(ModuleQueries.batch));
+                    if(!mode.equals("batch"))tools.addAll(ModuleQueries.classic.stream().map(ModuleQueries::schema).toList());
+                    yield Map.of("tools",tools);
+                }
                 if(!mode.equals("classic"))tools.add(BatchLines.schema());
                 if(!mode.equals("batch"))tools.addAll(Graph.tools.stream().map(Server::schema).toList());
                 yield Map.of("tools",tools);
             }
             case "tools/call" -> {
                 var a=p.path("arguments");
+                if(Graph.SCOPE.equals(Lucene.scope)){
+                    String op=p.path("name").asText();
+                    boolean compact=op.equals(ModuleQueries.batch);
+                    if(mode.equals(compact?"classic":"batch"))throw new IllegalArgumentException();
+                    yield Map.of("content",List.of(Map.of("type","text","text",ModuleQueries.run(compact,op,a))));
+                }
                 if(!mode.equals("classic")&&BatchLines.NAME.equals(p.path("name").asText()))
                     yield Map.of("content",List.of(Map.of("type","text","text",BatchLines.run(Graph.SCOPE,a))));
                 if(mode.equals("batch"))throw new IllegalArgumentException();

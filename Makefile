@@ -48,3 +48,19 @@ compare: compare-check
 .PHONY: compare-report
 compare-report: build
 	java -cp '$(CP)' CompareReport
+
+.PHONY: lucene-index lucene-check lucene-trials lucene-report lucene-codex
+lucene-index: build
+	java -cp '$(CP)' Lucene
+	java -Xmx3g -cp '$(CP)' LuceneOracle "$$(cat target/lucene-source.path)"
+	java -Xmx3g -cp '$(CP)' LuceneIndex "$$(cat target/lucene-source.path)"
+	java -cp '$(CP)' ModuleQueries
+lucene-check: build
+	java -cp '$(CP)' ModuleQueries
+lucene-trials: lucene-check
+	java -cp '$(CP)' LuceneTrials
+	java -cp '$(CP)' LuceneReport
+lucene-report: build
+	java -cp '$(CP)' LuceneReport
+lucene-codex: build
+	java -cp '$(CP)' Client lucene
