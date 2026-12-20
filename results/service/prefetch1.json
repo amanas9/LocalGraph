@@ -1,0 +1,16 @@
+{
+  "arm" : "prefetch",
+  "round" : 1,
+  "elapsedMs" : 5603,
+  "answer" : "[73,68,58]",
+  "usage" : {
+    "input_tokens" : 11048,
+    "cached_input_tokens" : 8704,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 11,
+    "reasoning_output_tokens" : 0
+  },
+  "mcp" : 0,
+  "shell" : 0,
+  "exact" : true
+}

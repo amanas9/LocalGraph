@@ -95,3 +95,35 @@ context:
 	@java -cp '$(CP)' SpringContext "$$SITE" "$$Q"
 spring-audit: build
 	java -cp '$(CP)' SpringAudit
+
+.PHONY: service service-test
+service:
+	@mkdir -p target/localgraph/lib target/service-classes
+	@cd target/localgraph/lib && jar xf ../../../lib/scip-java.jar scip-plugin.jar
+	@cp lib/jackson-*.jar target/localgraph/lib/
+	javac --release 21 -cp 'target/localgraph/lib/*' -d target/service-classes workspace/*.java
+	@printf 'Main-Class: LocalGraph\nClass-Path: lib/scip-plugin.jar lib/jackson-annotations-2.18.0.jar lib/jackson-core-2.18.0.jar lib/jackson-databind-2.18.0.jar\n' >target/service.mf
+	jar cfm target/localgraph/localgraph.jar target/service.mf -C target/service-classes .
+SERVICE_CP := target/localgraph/*:target/localgraph/lib/*:target/service-tests
+service-test: service
+	javac --release 21 -cp '$(SERVICE_CP)' -d target/service-tests tests/Service*.java
+	java -cp '$(SERVICE_CP)' ServiceCheck
+.PHONY: service-scale service-trials
+service-scale: service-test
+	java -Xmx3g -cp '$(SERVICE_CP)' ServiceScale
+service-trials: service-test
+	java -cp '$(SERVICE_CP)' ServiceTrials
+
+.PHONY: service-package
+service-package: service-test
+	@mkdir -p target/localgraph/demo
+	@cp fixture/*.java target/localgraph/demo/
+	@cp SERVICE.md target/localgraph/README.md
+	@cd target/localgraph && jar xf ../../lib/scip-java.jar META-INF/LICENSE && cp META-INF/LICENSE SCIP-LICENSE.txt
+	@cd target/localgraph && jar --create --file ../LocalGraph-Java21.zip --no-manifest README.md SCIP-LICENSE.txt localgraph.jar demo/*.java lib/scip-plugin.jar lib/jackson-annotations-2.18.0.jar lib/jackson-core-2.18.0.jar lib/jackson-databind-2.18.0.jar
+	@cd target && shasum -a 256 LocalGraph-Java21.zip >LocalGraph-Java21.zip.sha256
+	@check=$$(mktemp -d "$$PWD/target/package-test.XXXXXX") && cd "$$check" && jar xf ../LocalGraph-Java21.zip && java -Dlocalgraph.state=cache -jar localgraph.jar init demo --src . && java -Dlocalgraph.state=cache -jar localgraph.jar ask demo 'Who calls Service.validate?' | grep 'Worker.retry'
+.PHONY: service-report
+service-report: service
+	javac --release 21 -cp '$(SERVICE_CP)' -d target/service-tests tests/ServiceReport.java
+	java -cp '$(SERVICE_CP)' ServiceReport

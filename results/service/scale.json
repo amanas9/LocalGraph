@@ -1,0 +1,11 @@
+{
+  "bodyEditMs" : 300.371,
+  "cleanRebuildMatches" : true,
+  "compiledOnEdit" : 1,
+  "files" : 2934,
+  "freshProcessMs" : [ 399.577, 371.516, 400.686 ],
+  "initialMs" : 7203.385,
+  "lookupMs" : [ 0.224, 0.227, 0.283, 0.155, 0.146, 0.083, 0.089 ],
+  "methods" : 25371,
+  "residentWithScanMs" : [ 65.899, 29.85, 28.757, 28.427, 26.609, 26.224, 26.229 ]
+}

@@ -1,0 +1,16 @@
+{
+  "arm" : "mcp",
+  "round" : 1,
+  "elapsedMs" : 12392,
+  "answer" : "[73,68,58]",
+  "usage" : {
+    "input_tokens" : 33399,
+    "cached_input_tokens" : 30765,
+    "cache_write_input_tokens" : 0,
+    "output_tokens" : 117,
+    "reasoning_output_tokens" : 0
+  },
+  "mcp" : 1,
+  "shell" : 0,
+  "exact" : true
+}
