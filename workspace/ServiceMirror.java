@@ -8,7 +8,7 @@ import static java.util.Map.of;
 /** Explicit publication of a service snapshot to the local Docker database.
  * One transaction updates only this checkout's own labels and relationships. */
 final class ServiceMirror {
-    final HttpClient http=HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
+    static final HttpClient http=HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
     final String auth;
     ServiceMirror()throws Exception{
         String password=System.getenv("LOCALGRAPH_NEO4J_PASSWORD");
@@ -29,6 +29,9 @@ final class ServiceMirror {
         return body.get("results");
     }
     void publish(Workspace w,Navigation graph)throws Exception{
+        publish(w,graph,true);
+    }
+    void publish(Workspace w,Navigation graph,boolean verbose)throws Exception{
         String scope=w.dir.getFileName().toString(),epoch=UUID.randomUUID().toString();
         var methods=new ArrayList<Object>();
         var edges=new ArrayList<Object>();
@@ -43,10 +46,12 @@ final class ServiceMirror {
             statement("UNWIND $rows AS x MERGE (m:LocalGraphServiceMethod {scope:$scope,id:x.id}) SET m += x, m.epoch=$epoch",of("scope",scope,"epoch",epoch,"rows",methods)),
             statement("UNWIND $rows AS x MATCH (a:LocalGraphServiceMethod {scope:$scope,id:x.a}),(b:LocalGraphServiceMethod {scope:$scope,id:x.b}) MERGE (a)-[r:SERVICE_CALLS]->(b) SET r.epoch=$epoch",of("scope",scope,"epoch",epoch,"rows",edges)),
             statement("MATCH (:LocalGraphServiceMethod {scope:$scope})-[r:SERVICE_CALLS]->(:LocalGraphServiceMethod {scope:$scope}) WHERE r.epoch <> $epoch DELETE r",common),
+            statement("MATCH (:LGTask)-[r:TOUCHES]->(n:LocalGraphServiceMethod {scope:$scope}) WHERE n.epoch <> $epoch DELETE r",common),
             statement("MATCH (n:LocalGraphServiceMethod {scope:$scope}) WHERE n.epoch <> $epoch DELETE n",common),
-            statement("MATCH (n:LocalGraphServiceMethod {scope:$scope}) OPTIONAL MATCH (n)-[r:SERVICE_CALLS]->() RETURN count(distinct n),count(r)",common)));
-        var counts=result.at("/4/data/0/row");
+            statement("MATCH (n:LocalGraphServiceMethod {scope:$scope}) OPTIONAL MATCH (n)-[r:SERVICE_CALLS]->() RETURN count(distinct n),count(r)",common),
+            statement("MERGE (g:LGServiceSnapshot {scope:$scope}) SET g.generation=$generation",of("scope",scope,"generation",w.generation))));
+        var counts=result.at("/5/data/0/row");
         if(counts.path(0).asInt()!=methods.size()||counts.path(1).asInt()!=edges.size())throw new IllegalStateException("Mirror counts differ");
-        System.out.println("Neo4j scope="+scope+" methods="+methods.size()+" edges="+edges.size());
+        if(verbose)System.out.println("Neo4j scope="+scope+" methods="+methods.size()+" edges="+edges.size());
     }
 }

@@ -1,0 +1,352 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoke returns · Codex benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#182e2c;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,article{width:min(1050px,92%);margin:auto}header{background:#123832;color:white;padding:43px 0}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;line-height:1.1;margin:13px 0}h2{letter-spacing:-.03em;font-size:22px;margin:0}
+header p{color:#d5e7df}header b{letter-spacing:.15em;color:#cdf08a;font-size:12px}p{margin:6px 0 12px;color:#49645c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{background:white;border:1px solid #dae2dc;border-radius:15px;margin:20px 0 0;padding:24px;min-width:0}
+.pair{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}strong{font-size:19px}.track{background:#eef1ef;height:13px;margin:6px 0 2px;border-radius:4px}
+i{display:block;height:100%;border-radius:4px}.a0{background:#0d7963}.a1{background:#426db3}.a2{background:#925688}
+small{color:#647471}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{border-bottom:1px solid #dfe7e2;padding:11px;text-align:right}th{color:#526961;font-size:12px}td:first-child,th:first-child{text-align:left}
+details{border-top:1px solid #dfe7e2;padding:12px 0}summary{cursor:pointer;font-weight:600;color:#135b50}
+pre{background:#132d2d;color:#ebf5ee;overflow:auto;padding:16px;border-radius:8px;font:13px/1.6 monospace}footer{padding:25px 0 45px;color:#5b7068}
+@media(max-width:760px){.grid{display:block}section{padding:16px}}@media print{section{break-inside:avoid}header{color:#163834;background:white}header b,header p{color:#163834}}
+</style>
+<header><article><b>LOCALGRAPH &nbsp; / &nbsp; SPOKE &nbsp; / &nbsp; JAVA 21</b>
+<h1>One Codex agent, three context options</h1>
+<p>Three rounds per configuration. Every trial started with the same failing sale-linked returns test.</p></article></header><main>
+<div class="grid">
+<section><h2>Tokens per task</h2><p>Median &nbsp; · &nbsp; full range below</p><div class='pair'><b>Source files</b><strong>13,872</strong></div><div class='track'><i class='a0' style='width:93.389%'></i></div><small>13,501 – 13,874</small><div class='pair'><b>Source + code graph</b><strong>13,956</strong></div><div class='track'><i class='a1' style='width:93.954%'></i></div><small>13,946 – 13,969</small><div class='pair'><b>Source + graph + memory</b><strong>14,846</strong></div><div class='track'><i class='a2' style='width:99.946%'></i></div><small>14,841 – 14,854</small></section><section><h2>Wall time</h2><p>Median &nbsp; · &nbsp; full range below</p><div class='pair'><b>Source files</b><strong>14.78 s</strong></div><div class='track'><i class='a0' style='width:86.518%'></i></div><small>14.20 s – 16.36 s</small><div class='pair'><b>Source + code graph</b><strong>14.01 s</strong></div><div class='track'><i class='a1' style='width:82.004%'></i></div><small>13.75 s – 17.08 s</small><div class='pair'><b>Source + graph + memory</b><strong>15.99 s</strong></div><div class='track'><i class='a2' style='width:93.613%'></i></div><small>15.26 s – 16.45 s</small></section></div><section><h2>Code quality</h2><p>Each patch faced 53 visible checks, nine withheld checks and the same 10,000 generated cases. The starting update method spanned 39 lines with a maximum control nesting of four.</p><div class='scroll'><table><tr><th>Approach</th><th>Passed all</th><th>Generated mismatches</th><th>Method lines</th><th>Max nesting</th></tr><tr><td>Source files</td><td>3 / 3</td><td>0</td><td>58–58</td><td>6</td></tr><tr><td>Source + code graph</td><td>3 / 3</td><td>0</td><td>58–58</td><td>6</td></tr><tr><td>Source + graph + memory</td><td>3 / 3</td><td>0</td><td>58–58</td><td>6</td></tr></table></div><p>Method size and nesting describe maintainability trade-offs. Passing these cases does not prove that all behaviours are equivalent.</p></section><section><h2>Single-agent context cost</h2><p>Median counts per trial. Cached tokens are part of input. The last column includes initial setup and coordinator-run tests.</p><div class='scroll'><table><tr><th>Context</th><th>Input</th><th>Output</th><th>Extra total vs source</th><th>With setup</th></tr><tr><td>Source files</td><td>13,426</td><td>440</td><td>+0</td><td>14.78 s</td></tr><tr><td>Source + code graph</td><td>13,523</td><td>431</td><td>+84</td><td>14.19 s</td></tr><tr><td>Source + graph + memory</td><td>14,397</td><td>449</td><td>+974</td><td>16.23 s</td></tr></table></div><p>3 memory sessions received earlier stock decisions. 3 explicitly cited them. The other two approaches had no prior ticket history.</p></section><section><h2>Trials in execution order</h2><p>Tokens include cached input once. Setup covers indexing and board initialization, separately from wall time.</p><div class='scroll'><table><tr><th>Trial</th><th>Calls</th><th>Input</th><th>Cached</th><th>Output</th><th>Total</th><th>Wall (s)</th><th>Setup (s)</th></tr><tr><td>1-plain</td><td>1</td><td>13,078</td><td>0</td><td>423</td><td>13,501</td><td>16.358</td><td>0.001</td></tr><tr><td>1-graph</td><td>1</td><td>13,523</td><td>0</td><td>446</td><td>13,969</td><td>17.082</td><td>0.883</td></tr><tr><td>1-recall</td><td>1</td><td>14,397</td><td>0</td><td>444</td><td>14,841</td><td>16.452</td><td>0.183</td></tr><tr><td>2-graph</td><td>1</td><td>13,525</td><td>0</td><td>431</td><td>13,956</td><td>13.745</td><td>0.148</td></tr><tr><td>2-recall</td><td>1</td><td>14,397</td><td>0</td><td>449</td><td>14,846</td><td>15.991</td><td>0.234</td></tr><tr><td>2-plain</td><td>1</td><td>13,426</td><td>0</td><td>446</td><td>13,872</td><td>14.779</td><td>0.000</td></tr><tr><td>3-recall</td><td>1</td><td>14,399</td><td>0</td><td>455</td><td>14,854</td><td>15.257</td><td>0.182</td></tr><tr><td>3-plain</td><td>1</td><td>13,434</td><td>0</td><td>440</td><td>13,874</td><td>14.199</td><td>0.000</td></tr><tr><td>3-graph</td><td>1</td><td>13,515</td><td>0</td><td>431</td><td>13,946</td><td>14.008</td><td>0.185</td></tr></table></div></section><section><h2>Review the actual patches</h2><p>Expand a trial to inspect the changes to StoreApp.java.</p><details><summary>1-plain · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int index=old.version-r.saleId;
++                        if(index&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(index);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku)||sale.delta&gt;=0)
++                            throw new IllegalArgumentException("Invalid sale for SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;index;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous SKU lifetime");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds remaining sale quantity");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>1-graph · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Sale does not match SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous SKU lifetime");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds sale remainder");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>1-recall · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Sale does not match SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous item");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds sale remainder");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>2-graph · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Sale does not match SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous SKU lifetime");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds sale remainder");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>2-recall · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Sale does not match SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous SKU lifetime");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds remaining sale quantity");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>2-plain · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Sale does not match SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to an earlier product");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds remaining sale quantity");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>3-recall · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Invalid sale ID");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Sale does not match SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous SKU lifetime");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds remaining sale quantity");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>3-plain · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Sale does not match SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous product");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds remaining sale quantity");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details><details><summary>3-graph · +20 / −1 lines</summary><pre>--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -&gt; {
++            case "Edit","Receive","Sell","Remove","Return" -&gt; {
+                 var prior=items.stream().filter(x-&gt;x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()-&gt;new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta&lt;0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId&lt;=0||r.saleId&gt;old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex&gt;=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku)||sale.delta&gt;=0)
++                            throw new IllegalArgumentException("Invalid sale for SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j&lt;saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous product");
++                            if("Return".equals(event.action)&amp;&amp;event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta&gt;remaining)throw new IllegalArgumentException("Return exceeds sale remainder");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }
+</pre></details></section><footer>Codex gpt-6.3-astra · low effort · single backend task. Solo used one implementation role with coordinator-run tests. Both graph configurations used the same impact lookup. Only the memory configuration had access to the earlier inventory ticket. All runs received the same source files. Browser work, fixture copying and independent scoring are excluded. Three rounds do not establish a general speed advantage.</footer></main></html>

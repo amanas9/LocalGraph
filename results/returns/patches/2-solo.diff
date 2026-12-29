@@ -1,0 +1,37 @@
+--- a/src/main/java/shop/StoreApp.java
++++ b/src/main/java/shop/StoreApp.java
+@@ -51,7 +51,7 @@
+                 items.addFirst(p);
+                 delta=p.quantity();
+             }
+-            case "Edit","Receive","Sell","Remove" -> {
++            case "Edit","Receive","Sell","Return","Remove" -> {
+                 var prior=items.stream().filter(x->x.sku().equals(r.sku)).findFirst()
+                     .orElseThrow(()->new IllegalArgumentException("Unknown SKU"));
+                 int i=items.indexOf(prior);
+@@ -68,6 +68,25 @@
+                 }else{
+                     delta=r.delta;
+                     if(delta==0||r.action.equals("Sell")!=(delta<0))throw new IllegalArgumentException("Invalid quantity");
++                    if(r.action.equals("Return")){
++                        if(r.saleId<=0||r.saleId>old.version)
++                            throw new IllegalArgumentException("Unknown sale");
++                        int saleIndex=old.version-r.saleId;
++                        if(saleIndex>=history.size())throw new IllegalArgumentException("Unknown sale");
++                        Change sale=history.get(saleIndex);
++                        if(!"Sell".equals(sale.action)||!prior.sku().equals(sale.sku))
++                            throw new IllegalArgumentException("Invalid sale for SKU");
++                        long remaining=-(long)sale.delta;
++                        for(int j=0;j<saleIndex;j++){
++                            Change event=history.get(j);
++                            if(!prior.sku().equals(event.sku))continue;
++                            if("Remove".equals(event.action)||"Add".equals(event.action))
++                                throw new IllegalArgumentException("Sale belongs to a previous product");
++                            if("Return".equals(event.action)&&event.saleId==r.saleId)
++                                remaining-=event.delta;
++                        }
++                        if(delta>remaining)throw new IllegalArgumentException("Return exceeds remaining sale quantity");
++                    }
+                     p=adjust(prior,delta);
+                     items.set(i,p);
+                 }

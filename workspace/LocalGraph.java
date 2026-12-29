@@ -11,23 +11,41 @@ public final class LocalGraph {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
     }
     static Object rpc(Workspace ws,JsonNode req)throws Exception{
+        return rpc(ws,req,false);
+    }
+    static Object rpc(Workspace ws,JsonNode req,boolean team)throws Exception{
         var p=req.path("params");
         return switch(req.path("method").asText()){
             case "initialize" -> of("protocolVersion",p.path("protocolVersion").asText("2025-06-18"),"capabilities",of("tools",of()),"serverInfo",of("name","localgraph-service","version","1.0.0"));
             case "ping" -> of();
-            case "tools/list" -> of("tools",List.of(of("name","navigate","description",
+            case "tools/list" -> {
+                var tools=new ArrayList<Object>();
+                tools.add(of("name","navigate","description",
                 "Local Java service. Ask who calls Class.method, trace Class.method 3, impact, references, tests, endpoints /path, beans Class, or search Class. Use @line for overloads and ; to batch. Compile-time edges, inferred injection.",
                 "annotations",of("readOnlyHint",true,"openWorldHint",false),
-                "inputSchema",of("type","object","properties",of("question",of("type","string","maxLength",2000)),"required",List.of("question"),"additionalProperties",false))));
+                "inputSchema",of("type","object","properties",of("question",of("type","string","maxLength",2000)),"required",List.of("question"),"additionalProperties",false)));
+                if(team)tools.addAll(Team.schemas());
+                yield of("tools",tools);
+            }
             case "tools/call" -> {
                 var a=p.path("arguments");
+                String name=p.path("name").asText();
+                if(team&&name.startsWith("task_")){
+                    if(a.isMissingNode())a=json.createObjectNode();
+                    try{
+                        var data=Team.run(ws,name.substring(5),a,false);
+                        yield of("content",List.of(of("type","text","text",json.writeValueAsString(data))));
+                    }catch(IllegalArgumentException e){
+                        yield of("isError",true,"content",List.of(of("type","text","text",e.getMessage()==null?"Invalid task request":e.getMessage())));
+                    }
+                }
                 if(!p.path("name").asText().equals("navigate")||a.size()!=1||!a.path("question").isTextual())throw new IllegalArgumentException();
                 yield of("content",List.of(of("type","text","text",ws.sync(null,false).graph().ask(a.get("question").asText()))));
             }
             default -> throw new UnsupportedOperationException();
         };
     }
-    static void serve(Workspace ws)throws Exception{
+    static void serve(Workspace ws,boolean team)throws Exception{
         var in=new BufferedReader(new InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8));
         for(String line;(line=in.readLine())!=null;){
             var response=json.createObjectNode().put("jsonrpc","2.0").putNull("id");
@@ -35,7 +53,7 @@ public final class LocalGraph {
                 var req=json.readTree(line);
                 if(!req.has("id"))continue;
                 response.set("id",req.get("id"));
-                response.set("result",json.valueToTree(rpc(ws,req)));
+                response.set("result",json.valueToTree(rpc(ws,req,team)));
             }catch(UnsupportedOperationException e){response.putObject("error").put("code",-32601).put("message","Unknown method");}
             catch(IllegalArgumentException e){response.putObject("error").put("code",-32602).put("message","Invalid navigation request or service configuration");}
             catch(Exception e){response.putObject("error").put("code",-32603).put("message","Service unavailable. Run sync locally to diagnose.");}
@@ -44,9 +62,20 @@ public final class LocalGraph {
     }
     public static void main(String[] args)throws Exception{
         if(Runtime.version().feature()!=21)throw new IllegalStateException("Use JDK 21");
-        if(args.length<2){System.err.println("Usage: java -jar localgraph.jar init|sync|rebuild|ask|prompt|shell|mcp|mirror ROOT [--src DIR ...] [--libs JAR_DIRECTORY] [--classpath-file FILE] [QUESTION]");System.exit(2);}
+        if(args.length<2){System.err.println("Usage: java -jar localgraph.jar init|sync|rebuild|ask|prompt|shell|mcp|team-mcp|task|run|mirror ROOT [--src DIR ...] [--libs JAR_DIRECTORY] [--classpath-file FILE] [QUESTION]");System.exit(2);}
         var ws=new Workspace(Path.of(args[1]));
-        if(args[0].equals("mcp")){serve(ws);return;}
+        if(args[0].equals("mcp")||args[0].equals("team-mcp")){serve(ws,args[0].equals("team-mcp"));return;}
+        if(args[0].equals("run")){
+            if(args.length!=4)throw new IllegalArgumentException("run ROOT TICKET PLAN.json");
+            new Orchestrator(ws,args[2],json.readValue(Path.of(args[3]).toFile(),Orchestrator.Plan.class)).run();
+            return;
+        }
+        if(args[0].equals("task")){
+            if(args.length<3||args.length>4)throw new IllegalArgumentException("task ROOT ACTION [JSON]");
+            var input=json.readTree(args.length==4?args[3]:"{}");
+            System.out.println(json.writerWithDefaultPrettyPrinter().writeValueAsString(Team.run(ws,args[2],input,true)));
+            return;
+        }
         if(args[0].equals("shell")){
             var input=new BufferedReader(new InputStreamReader(System.in));
             for(String line;(line=input.readLine())!=null&&!line.equals("quit");){

@@ -1,0 +1,92 @@
+{
+  "sameBasePackets" : true,
+  "impact" : "1 ReturnTest.change src/test/java/shop/ReturnTest.java:13\n1 ReturnTest.main src/test/java/shop/ReturnTest.java:16\n1 StoreApp.ledger src/main/java/shop/StoreApp.java:87\n1 StoreTest.main src/test/java/shop/StoreTest.java:10\n2 StoreApp.handle src/main/java/shop/StoreApp.java:107\n3 StoreApp.main src/main/java/shop/StoreApp.java:136",
+  "runs" : [ {
+    "trial" : "1-plain",
+    "history" : [ ],
+    "summary" : "Implemented sale-linked returns using newest-first history, validating sale identity, SKU lifetime and remaining quantity. Reused existing stock bounds, concurrency checks, immutable product adjustment and linked event persistence with stripped notes. No financial changes. Self-reviewed against the supplied tests. The full suite remains for the coordinator to run."
+  }, {
+    "trial" : "1-graph",
+    "retrievalSeconds" : 0.198803208,
+    "history" : [ ],
+    "summary" : "Implemented sale-linked returns using newest-first history and ledger versions. Validates sale identity, SKU lifetime, positive quantity and remaining return allowance. Reuses Inventory.adjust for stock limits and the existing event writer for linked, trimmed notes. Preserves concurrency checks, prior history and product pricing. Self-reviewed against the supplied acceptance criteria. Tests were not run because tool use was prohibited. The coordinator runs the full suite."
+  }, {
+    "trial" : "1-recall",
+    "retrievalSeconds" : 0.019938917,
+    "history" : [ {
+      "reference" : "[T1:review]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:verify]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:implement]",
+      "cited" : true
+    }, {
+      "reference" : "[T1:impact]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:testplan]",
+      "cited" : false
+    } ],
+    "summary" : "Prepared StoreApp.update edits to validate sale IDs against newest-first history, enforce SKU lifetime and remaining sale quantity, and restock without refunds. Reused immutable, overflow-safe Inventory.adjust from [T1:implement], confirmed against current Inventory.java. Existing version checks, history copying, linked event creation and note trimming remain intact. Self-reviewed against the supplied tests. Full suite execution remains with the coordinator."
+  }, {
+    "trial" : "2-graph",
+    "retrievalSeconds" : 0.012675083,
+    "history" : [ ],
+    "summary" : "Implemented sale-linked returns using newest-first history, validating the original sale, SKU lifetime, and remaining returnable quantity. Reused existing quantity checks, immutable stock adjustment, concurrency checks, and linked event persistence with trimmed notes. Reviewed against the supplied tests. The full suite remains unrun because execution is assigned to the coordinator."
+  }, {
+    "trial" : "2-recall",
+    "retrievalSeconds" : 0.159983834,
+    "history" : [ {
+      "reference" : "[T1:review]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:verify]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:implement]",
+      "cited" : true
+    }, {
+      "reference" : "[T1:impact]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:testplan]",
+      "cited" : false
+    } ],
+    "summary" : "Prepared StoreApp.update edits to validate sale IDs against newest-first history, enforce matching SKU lifetimes and remaining return quantities, and restock through Inventory.adjust. Reused immutable, overflow-safe stock adjustment [T1:implement], confirmed against current Inventory.java. Existing concurrency checks, linked event creation, trimmed notes and persistence remain intact. No financial changes. Reviewed against supplied tests. Full suite execution remains with the coordinator."
+  }, {
+    "trial" : "2-plain",
+    "history" : [ ],
+    "summary" : "Implemented sale-linked returns in StoreApp.update. Validates the original sale by ledger version, SKU, product lifetime and remaining returnable quantity. Reuses existing quantity validation, overflow protection, immutable product adjustment, concurrency checks and linked history persistence with trimmed notes. No financial changes. Self-reviewed against the supplied tests. The full suite was not run because tool use was prohibited and the coordinator runs it after editing."
+  }, {
+    "trial" : "3-recall",
+    "retrievalSeconds" : 0.034061083,
+    "history" : [ {
+      "reference" : "[T1:review]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:verify]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:implement]",
+      "cited" : true
+    }, {
+      "reference" : "[T1:impact]",
+      "cited" : false
+    }, {
+      "reference" : "[T1:testplan]",
+      "cited" : false
+    } ],
+    "summary" : "Prepared StoreApp.update edits to validate positive returns against the original sale version, SKU lifetime and remaining quantity. Reused immutable, overflow-safe Inventory.adjust from [T1:implement], confirmed against current Inventory.java. Existing concurrency checks, history copying and linked event persistence with stripped notes remain intact. No financial changes. Self-reviewed against the supplied tests. The full suite was not run because tool use is prohibited and the coordinator runs it after editing."
+  }, {
+    "trial" : "3-plain",
+    "history" : [ ],
+    "summary" : "Implemented sale-linked returns using newest-first history and ledger versions. Validates the original sale, SKU lifetime and remaining quantity. Reuses existing quantity validation, overflow protection, immutable product adjustment, concurrency checks and linked history persistence with trimmed notes. Self-reviewed against the supplied tests. The full suite was not run because tool use was prohibited and execution is assigned to the coordinator."
+  }, {
+    "trial" : "3-graph",
+    "retrievalSeconds" : 0.011394333,
+    "history" : [ ],
+    "summary" : "Added sale-linked Return validation using newest-first history, remaining sale quantities and SKU lifetime checks. Reused existing stock bounds, concurrency checks, immutable product adjustment and linked event persistence with trimmed notes. Self-reviewed against the supplied acceptance criteria. The full suite remains unrun because tool use is prohibited and the coordinator runs the tests."
+  } ]
+}

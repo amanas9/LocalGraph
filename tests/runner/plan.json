@@ -1,0 +1,6 @@
+{
+ "files":["src/main/java/example/Api.java","src/main/java/example/Worker.java","src/main/java/example/Store.java","src/main/java/example/Audit.java","src/test/java/example/Acceptance.java"],
+ "editable":["src/main/java/example/Service.java"],
+ "test":["/bin/sh","test.sh"],
+ "retries":1
+}

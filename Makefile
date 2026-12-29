@@ -108,6 +108,8 @@ SERVICE_CP := target/localgraph/*:target/localgraph/lib/*:target/service-tests
 service-test: service
 	javac --release 21 -cp '$(SERVICE_CP)' -d target/service-tests tests/Service*.java
 	java -cp '$(SERVICE_CP)' ServiceCheck
+	java -cp '$(SERVICE_CP)' ServiceTeamCheck
+	java -cp "$(SERVICE_CP)" ServiceRunCheck
 .PHONY: service-scale service-trials
 service-scale: service-test
 	java -Xmx3g -cp '$(SERVICE_CP)' ServiceScale
@@ -119,8 +121,13 @@ service-package: service-test
 	@mkdir -p target/localgraph/demo
 	@cp fixture/*.java target/localgraph/demo/
 	@cp SERVICE.md target/localgraph/README.md
+	@cp TEAM.md target/localgraph/TEAM.md
+	@mkdir -p target/trial-kit/trial/src/main/java/example target/trial-kit/trial/src/test/java/example
+	@cp fixture/Api.java fixture/Audit.java fixture/Worker.java fixture/Store.java fixture/Service.java target/trial-kit/trial/src/main/java/example/
+	@cp tests/runner/Acceptance.java target/trial-kit/trial/src/test/java/example/
+	@cp tests/runner/plan.json tests/runner/test.sh tests/runner/StoreOrderCheck.java target/trial-kit/trial/
 	@cd target/localgraph && jar xf ../../lib/scip-java.jar META-INF/LICENSE && cp META-INF/LICENSE SCIP-LICENSE.txt
-	@cd target/localgraph && jar --create --file ../LocalGraph-Java21.zip --no-manifest README.md SCIP-LICENSE.txt localgraph.jar demo/*.java lib/scip-plugin.jar lib/jackson-annotations-2.18.0.jar lib/jackson-core-2.18.0.jar lib/jackson-databind-2.18.0.jar
+	@cd target/localgraph && jar --create --file ../LocalGraph-Java21.zip --no-manifest README.md TEAM.md SCIP-LICENSE.txt localgraph.jar demo/*.java -C ../trial-kit trial -C . lib/scip-plugin.jar lib/jackson-annotations-2.18.0.jar lib/jackson-core-2.18.0.jar lib/jackson-databind-2.18.0.jar
 	@cd target && shasum -a 256 LocalGraph-Java21.zip >LocalGraph-Java21.zip.sha256
 	@check=$$(mktemp -d "$$PWD/target/package-test.XXXXXX") && cd "$$check" && jar xf ../LocalGraph-Java21.zip && java -Dlocalgraph.state=cache -jar localgraph.jar init demo --src . && java -Dlocalgraph.state=cache -jar localgraph.jar ask demo 'Who calls Service.validate?' | grep 'Worker.retry'
 .PHONY: service-report

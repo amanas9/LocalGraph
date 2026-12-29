@@ -1,0 +1,10 @@
+trial,role,input,cached_input,output,total,prior_results,citation
+1-plain,implement,13078,0,423,13501,0,
+1-graph,implement,13523,0,446,13969,0,
+1-recall,implement,14397,0,444,14841,5,[T1:implement]
+2-graph,implement,13525,0,431,13956,0,
+2-recall,implement,14397,0,449,14846,5,[T1:implement]
+2-plain,implement,13426,0,446,13872,0,
+3-recall,implement,14399,0,455,14854,5,[T1:implement]
+3-plain,implement,13434,0,440,13874,0,
+3-graph,implement,13515,0,431,13946,0,

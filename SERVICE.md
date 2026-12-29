@@ -1,5 +1,7 @@
 # LocalGraph for one Java 21 service
 
+[LocalGraph Team · task planning, agent handoffs and memory](TEAM.md)
+
 This package indexes one checkout with one or more source roots. It bundles the SCIP Java v0.14.2 compiler plugin and Jackson 2.18.0. You need a **full JDK 21** and the service’s existing local compile dependencies. No installer, build script, repository hook, database or model is required for local queries.
 
 ## Smoke test
@@ -59,13 +61,13 @@ cd "$ROOT"
 codex -c "mcp_servers.localgraph_service={command='$JAVA_BIN',args=['-jar','$LG','mcp','$ROOT']}"
 ```
 
-Ask Codex to use localgraph_service.navigate and batch related questions with semicolons. Discovery and extra agent turns consume tokens. A simple search can cost less. The server accepts questions only. It cannot switch checkouts or execute arbitrary commands. It automatically refreshes its own cache and never edits source files. Use one server for this service only. For an office deployment retain your organization’s required Codex settings and use an approved client configuration. Hosted agents may send tool output and source context to a provider. Use local ask or shell if such transmission is prohibited.
+Ask Codex to use localgraph_service.navigate and batch related questions with semicolons. Discovery and extra agent turns consume tokens. A simple search can cost less. The default mcp server accepts questions only. It cannot switch checkouts or execute arbitrary commands. It automatically refreshes its own cache and never edits source files. Use one server for this service only. For an office deployment retain your organization’s required Codex settings and use an approved client configuration. Hosted agents may send tool output and source context to a provider. Use local ask or shell if such transmission is prohibited.
 
 ## Updates and recovery
 
 The normal change check compares path membership, file identity, size and modification time. It includes new untracked Java files in selected roots and skips symlinks. If editors preserve metadata, use `-Dlocalgraph.strict=true` consistently for content hashing. Existing classpath JAR changes trigger a full rebuild. For changes not caught by metadata, use `java -jar "$LG" rebuild "$ROOT"`.
 
-Body-only edits recompile changed files against cached classes and rebuild the in-memory lookup tables. Declaration changes, additions and deletions trigger a clean compile. The process uses a per-checkout lock and publishes a complete generation atomically. If refresh fails, queries report the failure and retain the prior generation on disk. Rebuild after suspected cache damage. Close agent sessions before removing a private cache. There is no task history database.
+Body-only edits recompile changed files against cached classes and rebuild the in-memory lookup tables. Declaration changes, additions and deletions trigger a clean compile. The process uses a per-checkout lock and publishes a complete generation atomically. If refresh fails, queries report the failure and retain the prior generation on disk. Rebuild after suspected cache damage. Close agent sessions before removing a private cache. Optional Team mode keeps its task ledger alongside the index.
 
 ## Optional Neo4j view
 
